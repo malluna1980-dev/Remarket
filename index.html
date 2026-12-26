@@ -1,31 +1,293 @@
-Crea un videojuego web completamente funcional llamado ReMarket, inspirado en Wallapop, diseñado para enseñar a los jóvenes a ganar dinero mediante la compraventa de artículos de segunda mano.
 
-REQUISITOS:
 
-* Cada jugador comienza con 50 euros virtuales.
-* Catálogo de 200 productos diferentes, con imágenes, precios y categorías: videojuegos, electrónica, electrodomésticos, motos, bicicletas, juguetes, ropa, deportes, informática y accesorios.
-* Los precios deben variar y permitir encontrar oportunidades de negocio.
-* Los bots deben actuar como compradores y vendedores.
-* El jugador debe poder negociar precios mediante ofertas y contraofertas.
-* Los bots tendrán diferentes personalidades, presupuestos e intereses.
-* El jugador podrá comprar artículos, guardarlos en su inventario y publicarlos para venderlos a otros bots.
-* Las operaciones podrán generar beneficios o pérdidas.
-* El objetivo será conseguir el mayor saldo de dinero posible.
-* Incluir historial de operaciones, ganancias, pérdidas y estadísticas.
-* Crear una clasificación entre amigos mediante códigos de resultados compartidos.
-* Guardar automáticamente el progreso.
-* Permitir reiniciar la partida previa confirmación.
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReMarket</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#173b38;font:16px system-ui}header{position:sticky;top:0;background:#fff;padding:16px;z-index:2;border-bottom:1px solid #ddd}h1,h2,p{margin:0 0 12px}h1{font-size:25px}main{max-width:850px;margin:auto;padding:16px 12px 100px}button,input,select,textarea{font:inherit;border-radius:12px;padding:12px;border:1px solid #b9cdca}button{background:#096c60;color:white;border:0;cursor:pointer;min-height:44px}button.alt{background:#e4efed;color:#174c45}button:disabled{opacity:.45}nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:center;gap:5px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:3}nav button{font-size:13px;padding:10px 7px;background:#e4efed;color:#174c45}nav button.active{background:#096c60;color:white}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:white;border-radius:16px;padding:13px;box-shadow:0 2px 8px #173b3810;margin-bottom:10px}.pic{font-size:45px;text-align:center;background:#eaf2ef;border-radius:12px;padding:15px}.price{font-size:23px;font-weight:800}.muted{color:#57736e;font-size:13px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}input,select,textarea{max-width:100%;background:white;color:#173b38}input[type=number]{width:120px}textarea{width:100%}#notice{font-size:13px;color:#096c60;min-height:16px}#dialog{position:fixed;inset:0;background:#0008;z-index:5;display:grid;place-items:center;padding:15px}#dialog[hidden]{display:none}#panel{background:white;border-radius:20px;padding:20px;width:min(100%,460px);max-height:85vh;overflow:auto}.chat{background:#edf5f2;padding:12px;border-radius:12px;margin:8px 0;white-space:pre-wrap}@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+<header>
+<div class="row" style="justify-content:space-between"><h1>ReMarket</h1><strong id="balance"></strong></div>
+<div class="muted">Compra barato · negocia · vende mejor</div>
+<div id="notice" role="status"></div>
+</header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="dialog" hidden><div id="panel"></div></div>
+<script>
+'use strict';
+const groups=[
+['Videojuegos','🎮','Mando PS4|Juego Switch|Juego PS5|Juego Xbox|Mando Xbox|Nintendo DS|Juego 3DS|Volante gamer|Auriculares gaming|Teclado gamer|Ratón gamer|Game Boy|PSP|Juego retro|Base Switch|Mando PC|Alfombrilla gamer|Micrófono gamer|Estuche Switch|Joystick'],
+['Electrónica','🎧','Altavoz Bluetooth|Auriculares|Radio portátil|Cámara digital|Tablet|Reloj inteligente|Power bank|Cargador solar|Proyector|Lector electrónico|MP3|Móvil básico|Móvil Android|Webcam|Trípode|Grabadora|Adaptador HDMI|Antena TV|Reproductor DVD|Televisor'],
+['Electrodomésticos','☕','Tostadora|Batidora|Cafetera|Hervidor|Plancha|Ventilador|Aspirador|Microondas|Freidora|Sandwichera|Exprimidor|Báscula cocina|Secador|Robot cocina|Grill|Termo|Humidificador|Calefactor|Nevera pequeña|Licuadora'],
+['Motos','🛵','Moto 125 usada|Ciclomotor|Casco integral|Casco jet|Guantes moto|Chaqueta moto|Candado moto|Espejo moto|Maleta moto|Funda moto|Soporte móvil|Rodilleras|Botas moto|Gafas moto|Alforjas|Intercomunicador|Kit limpieza|Parrilla moto|Manillar|Asiento moto'],
+['Bicicletas','🚲','Bici montaña|Bici urbana|Bici plegable|Bici infantil|Patinete|Casco bici|Bomba aire|Luz delantera|Luz trasera|Cesta bici|Sillín|Pedales|Candado bici|Timbre|Portabidón|Bolsa sillín|Guantes bici|Rodillo|Rueda bici|Portaequipajes'],
+['Juguetes','🧸','Tren eléctrico|Peluche|Muñeca|Coche RC|Puzzle|Juego de mesa|Bloques construcción|Robot juguete|Figura acción|Casa muñecas|Circuito coches|Cometa|Dominó|Ajedrez|Canicas|Dinosaurio|Balón pequeño|Marioneta|Trompo|Cocina juguete'],
+['Ropa','👟','Zapatillas|Sudadera|Camiseta|Vaqueros|Chaqueta|Abrigo|Gorra|Bufanda|Vestido|Pantalón corto|Chaleco|Camisa|Botines|Sandalias|Mochila|Bolso|Cinturón|Jersey|Chándal|Impermeable'],
+['Deportes','⚽','Balón fútbol|Raqueta tenis|Pala pádel|Pesas|Esterilla|Comba|Guantes boxeo|Patines|Monopatín|Tabla surf|Bastones senderismo|Tienda campaña|Saco dormir|Mochila trekking|Gafas natación|Aletas|Balón basket|Red voleibol|Diana|Patinete deportivo'],
+['Informática','💻','Monitor|Teclado|Ratón|Portátil|Impresora|Disco duro|SSD|Memoria RAM|Router|Switch red|Hub USB|Pendrive|Tarjeta gráfica|Caja PC|Fuente PC|Altavoces PC|Soporte portátil|Cable Ethernet|Escáner|Mini PC'],
+['Accesorios','🎒','Gafas sol|Reloj|Cartera|Maleta|Paraguas|Lámpara|Espejo|Marco fotos|Organizador|Estuche|Botella térmica|Funda móvil|Agenda|Calculadora|Libro novela|Guitarra|Ukelele|Atril|Caja herramientas|Taladro']
+];
 
-DISEÑO:
+const products=groups.flatMap(([cat,icon,names],g)=>names.split('|').map((name,i)=>({id:g*20+i,cat,icon,name,base:g===3&&i<2?450+i*200:g===4&&i<5?45+i*14:8+((g*19+i*13)%90)})));
 
-Interfaz moderna, atractiva, sencilla e intuitiva, inspirada en Wallapop. Utilizar blanco, verde petróleo y gris claro. Incorporar imágenes de productos, botones grandes y navegación inferior.
+const bots=[
+{name:'Álex',style:'Flexible',floor:.79,cap:1.12},
+{name:'Nora',style:'Exigente',floor:.94,cap:.92},
+{name:'Dani',style:'Tiene prisa',floor:.68,cap:1.05},
+{name:'Leo',style:'Busca oportunidades',floor:.85,cap:1.20}
+];
 
-Las secciones principales serán Inicio, Inventario, Negociaciones, Clasificación y Perfil.
+const money=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-Optimizar especialmente para iPhone y Safari, con controles táctiles y diseño adaptable.
+function fresh(){
+return {cash:5000,name:'Jugador',inventory:[],history:[],friends:[],turn:0,uid:Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+}
 
-Todo el dinero será ficticio. No incluir pagos reales, publicidad ni suscripciones dentro del juego.
+let s=fresh(),storage=true;
+try{
+let old=localStorage.getItem('remarket-v1');
+if(old)s=JSON.parse(old)
+}catch(e){storage=false}
 
-Construir un juego realmente funcional, no una maqueta visual. Comprobar todas las operaciones de compra, venta, negociación, actualización del saldo y guardado de partidas.
+let tab=0,cat='',q='',deal=null;
+const $=id=>document.getElementById(id);
 
-Publicar el juego mediante un enlace que pueda compartir por WhatsApp, sin necesidad de descargar archivos ni instalar aplicaciones.
+function save(){
+try{localStorage.setItem('remarket-v1',JSON.stringify(s))}
+catch(e){storage=false}
+}
+
+function note(t){$('notice').textContent=t}
+function value(p){return Math.round(p.base*100*(.78+((p.id*17+s.turn*11)%45)/100))}
+function botFor(p){return bots[(p.id+s.turn)%bots.length]}
+function ask(p){return Math.round(value(p)*1.03)}
+function cents(v){return Math.round(Number(v)*100)}
+function format(c){return money(c/100)}
+
+function render(){
+$('balance').textContent=format(s.cash);
+$('nav').innerHTML=['Inicio','Inventario','Historial','Ranking','Perfil'].map((n,i)=>`<button class="${tab===i?'active':''}" onclick="go(${i})">${n}</button>`).join('');
+let a=$('app');
+
+if(tab===0){
+let list=products.filter(p=>(!cat||p.cat===cat)&&p.name.toLowerCase().includes(q.toLowerCase()));
+a.innerHTML=`<h2>Mercado</h2>
+<div class="row">
+<select id="cat" onchange="cat=this.value;render()">
+<option value="">Todas las categorías</option>
+${groups.map(g=>`<option ${cat===g[0]?'selected':''}>${g[0]}</option>`).join('')}
+</select>
+<input id="search" placeholder="Buscar producto" value="${esc(q)}" onchange="q=this.value;render()">
+<button class="alt" onclick="refresh()">Actualizar mercado</button>
+</div>
+<p class="muted" style="margin-top:12px">${list.length} artículos · precios variables</p>
+<div class="grid">
+${list.map(p=>`<div class="card">
+<div class="pic">${p.icon}</div>
+<strong>${p.name}</strong>
+<div class="price">${format(ask(p))}</div>
+<div class="muted">${botFor(p).name} · ${botFor(p).style}</div>
+<button style="width:100%;margin-top:8px" onclick="startBuy(${p.id})">Negociar</button>
+</div>`).join('')}
+</div>`;
+
+}else if(tab===1){
+a.innerHTML=`<h2>Mi tienda</h2>
+<p>Publica tus artículos y negocia con compradores.</p>
+${s.inventory.length?s.inventory.map((x,i)=>{
+let p=products[x.id];
+return `<div class="card">
+<div class="row"><span style="font-size:35px">${p.icon}</span>
+<div><strong>${p.name}</strong><div class="muted">Coste: ${format(x.cost)} · ${x.listed?'Publicado':'En inventario'}</div></div></div>
+<div class="row">
+<button onclick="listItem(${i})">${x.listed?'Cambiar precio':'Publicar'}</button>
+${x.listed?`<button onclick="startSell(${i})">Negociar venta</button><span>${format(x.price)}</span>`:''}
+</div></div>`
+}).join(''):'<div class="card">Todavía no tienes artículos. Compra algo en el mercado.</div>'}`;
+
+}else if(tab===2){
+let profit=s.history.reduce((a,x)=>a+(x.profit||0),0);
+a.innerHTML=`<h2>Historial</h2>
+<div class="card">Beneficio realizado: <strong>${format(profit)}</strong><br>Operaciones: ${s.history.length}</div>
+${s.history.slice().reverse().map(x=>`<div class="card">${esc(x.text)}${x.profit!==undefined?`<div>Resultado: ${format(x.profit)}</div>`:''}</div>`).join('')}`;
+
+}else if(tab===3){
+let rows=[{name:s.name,cash:s.cash,uid:s.uid},...s.friends].sort((a,b)=>b.cash-a.cash);
+a.innerHTML=`<h2>Clasificación</h2>
+<p class="muted">Gana quien tenga más saldo disponible. Importación manual; resultados no verificados.</p>
+${rows.map((r,i)=>`<div class="card">${i+1}. <strong>${esc(r.name)}</strong> — ${format(r.cash)}</div>`).join('')}
+<button onclick="exportScore()">Compartir mi resultado</button>
+<p style="margin-top:15px">Pega el código de un amigo:</p>
+<textarea id="score" rows="3"></textarea>
+<button onclick="importScore()">Importar resultado</button>`;
+
+}else{
+a.innerHTML=`<h2>Mi perfil</h2>
+<div class="card">
+<label>Nombre <input id="player" maxlength="30" value="${esc(s.name)}"></label>
+<button onclick="rename()">Guardar</button>
+<p style="margin-top:15px">Saldo: ${format(s.cash)}</p>
+<p>Artículos: ${s.inventory.length}</p>
+<p>${storage?'Guardado local activo':'Guardado no disponible en este navegador'}</p>
+</div>
+<button class="alt" onclick="resetGame()">Reiniciar partida</button>`;
+}
+}
+
+function go(i){
+tab=i;render();window.scrollTo(0,0)
+}
+
+function refresh(){
+s.turn++;save();render();
+note('El mercado ha cambiado. Busca nuevas oportunidades.')
+}
+
+function closeDeal(){
+deal=null;$('dialog').hidden=true
+}
+
+function startBuy(id){
+let p=products[id],b=botFor(p);
+deal={
+kind:'buy',id,b,
+limit:Math.round(value(p)*b.floor),
+current:ask(p),round:0,
+log:[`${b.name}: Te lo dejo por ${format(ask(p))}. ¿Qué ofreces?`]
+};
+showDeal()
+}
+
+function listItem(i){
+let x=s.inventory[i];
+let v=prompt('Precio de venta en euros',((x.price||Math.round(x.cost*1.25))/100).toFixed(2));
+if(v===null)return;
+let n=cents(v);
+if(!Number.isSafeInteger(n)||n<1||n>10000000){
+note('Precio no válido');return
+}
+x.listed=true;x.price=n;save();render()
+}
+
+function startSell(i){
+let x=s.inventory[i],p=products[x.id];
+let b=bots[(p.id+s.turn+1)%bots.length];
+let limit=Math.round(value(p)*b.cap);
+let current=Math.max(1,Math.min(x.price,Math.round(limit*.72)));
+deal={
+kind:'sell',i,id:p.id,b,limit,current,round:0,
+log:[`${b.name}: Me interesa. Te ofrezco ${format(current)}.`]
+};
+showDeal()
+}
+
+function showDeal(){
+let d=deal,p=products[d.id];
+$('dialog').hidden=false;
+$('panel').innerHTML=`
+<div class="row" style="justify-content:space-between">
+<h2>${p.icon} ${p.name}</h2>
+<button class="alt" onclick="closeDeal()">Cerrar</button>
+</div>
+<p>${d.b.name} · ${d.b.style}</p>
+<div class="chat">${esc(d.log.slice(-6).join('\n\n'))}</div>
+<p>Oferta actual: <strong>${format(d.current)}</strong></p>
+<button onclick="finishDeal(deal.current)" ${d.kind==='buy'&&d.current>s.cash?'disabled':''}>Aceptar ${format(d.current)}</button>
+<p style="margin-top:16px">Tu contraoferta (€)</p>
+<div class="row">
+<input id="offer" type="number" inputmode="decimal" min="0.01" step="0.01" value="${(d.current/100).toFixed(2)}">
+<button onclick="counter()">Enviar</button>
+</div>
+<p class="muted">${d.round}/5 rondas de negociación</p>`;
+}
+
+function counter(){
+let d=deal,n=cents($('offer').value);
+if(!Number.isSafeInteger(n)||n<=0||n>10000000){
+note('Introduce un precio válido');return
+}
+if(d.kind==='buy'&&n>s.cash){
+d.log.push('No tienes suficiente saldo.');
+showDeal();return
+}
+if(d.round>=5){
+d.log.push(`${d.b.name}: Mi oferta es definitiva.`);
+showDeal();return
+}
+d.round++;
+d.log.push(`Tú: ${format(n)}`);
+if(d.kind==='buy'?n>=d.limit:n<=d.limit){
+finishDeal(n);return
+}
+let step=Math.max(1,Math.round(Math.abs(d.current-d.limit)*.35));
+d.current=d.kind==='buy'?Math.max(d.limit,d.current-step):Math.min(d.limit,d.current+step);
+d.log.push(`${d.b.name}: No puedo aceptar eso. Mi oferta: ${format(d.current)}.`);
+showDeal()
+}
+
+function finishDeal(n){
+let d=deal;
+if(!d||!Number.isSafeInteger(n)||n<=0)return;
+let p=products[d.id];
+if(d.kind==='buy'){
+if(n>s.cash)return;
+s.cash-=n;
+s.inventory.push({id:p.id,cost:n,listed:false});
+s.history.push({text:`Compra: ${p.name} por ${format(n)}`})
+}else{
+let x=s.inventory[d.i];
+if(!x)return;
+s.cash+=n;
+s.inventory.splice(d.i,1);
+s.history.push({text:`Venta: ${p.name} por ${format(n)}`,profit:n-x.cost})
+}
+s.turn++;save();closeDeal();render();
+note('¡Trato cerrado! '+format(n))
+}
+
+function rename(){
+s.name=$('player').value.trim().slice(0,30)||'Jugador';
+save();render();note('Perfil guardado')
+}
+
+function exportScore(){
+let data=JSON.stringify({uid:s.uid,name:s.name,cash:s.cash});
+let code='RM1-'+btoa(unescape(encodeURIComponent(data)));
+$('score').value=code;
+$('score').select();
+if(navigator.share){
+navigator.share({title:'ReMarket',text:code}).catch(()=>{})
+}else if(navigator.clipboard){
+navigator.clipboard.writeText(code).then(()=>note('Código copiado')).catch(()=>note('Copia el código del cuadro'))
+}else{
+note('Copia el código del cuadro')
+}
+}
+
+function importScore(){
+try{
+let code=$('score').value.trim();
+if(!code.startsWith('RM1-'))throw 0;
+let r=JSON.parse(decodeURIComponent(escape(atob(code.slice(4)))));
+if(typeof r.uid!=='string'||typeof r.name!=='string'||!Number.isSafeInteger(r.cash)||r.cash<0||r.uid===s.uid)throw 0;
+s.friends=s.friends.filter(x=>x.uid!==r.uid);
+s.friends.push({uid:r.uid.slice(0,80),name:r.name.slice(0,30),cash:r.cash});
+save();render();note('Resultado importado')
+}catch(e){
+note('Código no válido o es tu propio resultado')
+}
+}
+
+function resetGame(){
+if(confirm('¿Reiniciar? Perderás tu partida actual.')){
+s=fresh();save();go(0);note('Nueva partida: 50 €')
+}
+}
+
+render();
+</script>
+</html>
