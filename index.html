@@ -7,10 +7,10 @@
 <title>ReMarket</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#173b38;font:16px system-ui}header{position:sticky;top:0;background:#fff;padding:16px;z-index:2;border-bottom:1px solid #ddd}h1,h2,p{margin:0 0 12px}h1{font-size:25px}main{max-width:850px;margin:auto;padding:16px 12px 100px}button,input,select,textarea{font:inherit;border-radius:12px;padding:12px;border:1px solid #b9cdca}button{background:#096c60;color:white;border:0;cursor:pointer;min-height:44px}button.alt{background:#e4efed;color:#174c45}button:disabled{opacity:.45}nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:center;gap:5px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:3}nav button{font-size:13px;padding:10px 7px;background:#e4efed;color:#174c45}nav button.active{background:#096c60;color:white}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:white;border-radius:16px;padding:13px;box-shadow:0 2px 8px #173b3810;margin-bottom:10px}.pic{font-size:45px;text-align:center;background:#eaf2ef;border-radius:12px;padding:15px}.price{font-size:23px;font-weight:800}.muted{color:#57736e;font-size:13px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}input,select,textarea{max-width:100%;background:white;color:#173b38}input[type=number]{width:120px}textarea{width:100%}#notice{font-size:13px;color:#096c60;min-height:16px}#dialog{position:fixed;inset:0;background:#0008;z-index:5;display:grid;place-items:center;padding:15px}#dialog[hidden]{display:none}#panel{background:white;border-radius:20px;padding:20px;width:min(100%,460px);max-height:85vh;overflow:auto}.chat{background:#edf5f2;padding:12px;border-radius:12px;margin:8px 0;white-space:pre-wrap}@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
-</style>
+nav button{flex:1;max-width:150px;font-size:11px;padding:8px 3px}label{display:block;margin:10px 0}label input,label textarea{display:block;margin-top:5px}h3{margin:8px 0}.card .pic{overflow:hidden}.pic img{display:block;margin:auto}button{max-width:100%}</style>
 <header>
 <div class="row" style="justify-content:space-between"><h1>ReMarket</h1><strong id="balance"></strong></div>
-<div class="muted">Compra barato · negocia · vende mejor</div>
+<div class="row" style="justify-content:space-between"><span class="muted">Compra barato · negocia · vende mejor</span><strong id="playerBadge"></strong></div>
 <div id="notice" role="status"></div>
 </header>
 <main id="app"></main>
@@ -287,6 +287,77 @@ if(confirm('¿Reiniciar? Perderás tu partida actual.')){
 s=fresh();save();go(0);note('Nueva partida: 50 €')
 }
 }
+
+
+const prices=[
+[35,30,35,25,40,65,20,85,30,40,25,90,75,20,45,22,8,30,10,30],
+[30,25,18,80,120,55,18,25,100,65,18,30,145,25,20,30,10,12,25,150],
+[18,25,45,15,22,25,75,60,55,18,16,10,20,120,30,15,25,30,115,32],
+[1500,650,65,40,22,75,25,15,50,25,15,22,60,20,50,45,12,30,30,50],
+[180,125,175,65,45,22,12,12,10,15,20,18,15,6,7,12,15,75,40,25],
+[45,10,15,30,10,18,25,25,15,40,35,10,8,20,5,12,8,10,6,40],
+[40,22,10,25,40,55,12,10,30,15,25,20,45,20,25,35,12,25,30,30],
+[18,45,55,35,15,8,30,55,45,180,28,70,35,50,12,22,20,25,25,85],
+[90,20,15,250,60,45,45,35,30,22,15,10,180,50,45,25,18,6,60,170],
+[25,45,15,45,12,25,20,10,15,8,18,10,10,15,8,100,45,18,30,65]];
+const icons=[
+'🎮 💿 💿 💿 🎮 🎮 💿 🏎️ 🎧 ⌨️ 🖱️ 🎮 🎮 💿 🔌 🎮 🖱️ 🎙️ 👝 🕹️',
+'🔊 🎧 📻 📷 📱 ⌚ 🔋 ☀️ 📽️ 📖 🎵 📱 📱 📹 📷 🎙️ 🔌 📡 💿 📺',
+'🍞 🥣 ☕ 🫖 ♨️ 🌀 🧹 🍲 🍟 🥪 🍊 ⚖️ 💨 🥣 🍳 🫙 💧 🌡️ 🧊 🥤',
+'🏍️ 🛵 ⛑️ ⛑️ 🧤 🧥 🔒 🪞 🧳 🧵 📱 🦵 🥾 🥽 🎒 🎙️ 🧽 🔧 🔧 🏍️',
+'🚵 🚲 🚲 🚲 🛴 ⛑️ 🔧 🔦 🚨 🧺 🚲 🚲 🔒 🔔 🥤 👝 🧤 🚴 🛞 🚲',
+'🚂 🧸 🪆 🏎️ 🧩 🎲 🧱 🤖 🦸 🏠 🏎️ 🪁 🎲 ♟️ 🔵 🦕 ⚽ 🪆 🌀 🍳',
+'👟 👕 👕 👖 🧥 🧥 🧢 🧣 👗 🩳 🦺 👔 🥾 🩴 🎒 👜 🪢 🧶 👕 🧥',
+'⚽ 🎾 🎾 🏋️ 🧘 🪢 🥊 🛼 🛹 🏄 🥾 ⛺ 🛏️ 🎒 🥽 🤿 🏀 🏐 🎯 🛴',
+'🖥️ ⌨️ 🖱️ 💻 🖨️ 💾 💾 💾 📶 🔌 🔌 💾 🖥️ 🖥️ 🔌 🔊 💻 🔌 🖨️ 🖥️',
+'🕶️ ⌚ 👛 🧳 ☂️ 💡 🪞 🖼️ 🗃️ 👝 🫙 📱 📒 🧮 📚 🎸 🎸 🎼 🧰 🔧'];
+const wiki=[
+'PlayStation 4 controller|Nintendo Switch Game Card|||Xbox Wireless Controller|Nintendo DS||||Computer keyboard|Computer mouse|Game Boy|PlayStation Portable||||Mousepad|Microphone||Joystick',
+'Wireless speaker|Headphones|Portable radio|Digital camera|Tablet computer|Smartwatch|Power bank||Video projector|E-reader|Digital audio player|Feature phone|Smartphone|Webcam|Tripod (photography)|Voice recorder|HDMI|Television antenna|DVD player|Television set',
+'Toaster|Blender|Coffeemaker|Electric kettle|Clothes iron|Fan (machine)|Vacuum cleaner|Microwave oven|Deep fryer|Sandwich toaster|Juicer|Weighing scale|Hair dryer|Food processor||Vacuum flask|Humidifier|Space heater|Refrigerator|Juicer',
+'Motorcycle|Moped|Motorcycle helmet|Motorcycle helmet||||||||Knee pad|||||||Handlebar|',
+'Mountain bike|Utility bicycle|Folding bicycle||Kick scooter|Bicycle helmet|Bicycle pump|Bicycle lighting||Bicycle basket|Bicycle saddle|Bicycle pedal|Bicycle lock|Bicycle bell|Bottle cage|||Bicycle trainer|Bicycle wheel|Luggage carrier',
+'Model railroading|Stuffed toy|Doll|Radio-controlled car|Jigsaw puzzle|Board game|||Action figure|Dollhouse|Slot car|Kite|Dominoes|Chess set|Marble (toy)|||Puppet|Spinning top|',
+'Sneakers|Hoodie|T-shirt|Jeans|Jacket|Coat (clothing)|Baseball cap|Scarf|Dress|Shorts|Waistcoat|Dress shirt|Boot|Sandal|Backpack|Handbag|Belt (clothing)|Sweater|Tracksuit|Raincoat',
+'Football (ball)|Racket (sports equipment)||Dumbbell|Yoga mat|Skipping rope|Boxing glove|Roller skates|Skateboard|Surfboard|Trekking pole|Tent|Sleeping bag|Backpack|Goggles|Swimfin|Basketball (ball)|||',
+'Computer monitor|Computer keyboard|Computer mouse|Laptop|Printer (computing)|Hard disk drive|Solid-state drive|Random-access memory|Router (computing)|Network switch|USB hub|USB flash drive|Graphics card|Computer case|Power supply unit (computer)|Computer speakers|||Image scanner|Mini PC',
+'Sunglasses|Watch|Wallet|Suitcase|Umbrella|Light fixture|Mirror|Picture frame||Pencil case|Vacuum flask|||Calculator||Guitar|Ukulele|Music stand|Toolbox|Drill'];
+products.forEach(p=>{let g=Math.floor(p.id/20),i=p.id%20;p.base=prices[g][i];p.icon=icons[g].split(' ')[i];p.wiki=wiki[g].split('|')[i]||''});
+const states=['Como nuevo','Buen estado','Usado','Con desgaste'],desc=['Sin señales de uso; funciona correctamente.','Bien conservado, pequeñas señales de uso.','Marcas normales de uso, funcional.','Desgaste visible, funcional.'];
+const stateOf=p=>(p.id*7+s.turn)%4;
+function marketValue(p,c){return Math.round(p.base*100*[.95,.8,.65,.48][c]*(.96+((p.id*7+s.turn*3)%9)/100))}
+value=p=>marketValue(p,stateOf(p));
+ask=p=>Math.round(value(p)*1.12);
+const store=s.inventory;store.forEach(x=>{x.condition=x.condition??1;x.desc=x.desc??desc[x.condition];x.photo=x.photo||''});
+let editMode=false,adIndex=-1,adPhoto='',page=0;
+const photoCache=new Map();
+function pic(p,photo=''){let r=photo||photoCache.get(p.id)?.src;return `<div class="pic" data-pic="${p.id}">${r?`<img src="${esc(r)}" alt="${esc(p.name)}" style="width:100%;height:130px;object-fit:contain" loading="lazy" onerror="this.replaceWith(document.createTextNode('Sin foto disponible'))">`:p.icon}</div>`}
+async function reference(p,where){if(!p.wiki)return;try{let r=photoCache.get(p.id);if(!r){const url='https://en.wikipedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',prop:'pageimages',piprop:'thumbnail|name',pilicense:'free',pithumbsize:'400',redirects:'1',titles:p.wiki});const j=await (await fetch(url)).json();const x=j.query?.pages?.[0];if(!x?.thumbnail?.source||!x.pageimage)return;r={src:x.thumbnail.source,file:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(x.pageimage.replace(/ /g,'_'))};photoCache.set(p.id,r)}const el=$(where);if(el&&el.dataset.product===String(p.id)){el.innerHTML=pic(p)+`<p class="muted"><a href="${esc(r.file)}" target="_blank" rel="noopener">Foto de referencia · licencia y autor</a></p>`}}catch(e){}}
+function popup(html){$('dialog').hidden=false;$('panel').innerHTML=html;$('panel').scrollTop=0}
+function top(t){return `<div class="row" style="justify-content:space-between"><h2>${esc(t)}</h2><button class="alt" onclick="closeDeal()">Cerrar</button></div>`}
+function details(id){let p=products[id],c=stateOf(p);popup(`${top(p.name)}<div id="refphoto" data-product="${id}">${pic(p)}<p class="muted">Ilustración de referencia</p></div><p><strong>${states[c]}</strong></p><p>${desc[c]}</p><p>Valor orientativo: ${format(value(p))}</p><p>Precio vendedor: <strong>${format(ask(p))}</strong></p><button onclick="startBuy(${id})">Negociar</button>`);reference(p,'refphoto')}
+function owned(x,i){let p=products[x.id];return `<div class="card">${pic(p,x.photo)}<h3>${esc(p.name)}</h3><p>${states[x.condition??1]} · Coste ${format(x.cost)}</p>${x.listed?`<p>Publicado por <strong>${format(x.price)}</strong></p><div class="row"><button onclick="startSell(${i})">Ver ofertas</button><button class="alt" onclick="listItem(${i})">Modificar anuncio</button><button class="alt" onclick="withdraw(${i})">Retirar</button></div>`:`<button onclick="listItem(${i})">Poner a la venta</button>`}</div>`}
+const previousRender=render;
+render=function(){
+previousRender();$('playerBadge').textContent=s.name;$('nav').children[1].textContent='Productos comprados';
+let a=$('app');
+if(tab===0){let all=products.filter(p=>(!cat||p.cat===cat)&&p.name.toLowerCase().includes(q.toLowerCase()));let count=Math.max(1,Math.ceil(all.length/20));page=Math.min(page,count-1);let list=all.slice(page*20,page*20+20);a.innerHTML=`<h2>Mercado</h2><div class="row"><select onchange="cat=this.value;page=0;render()"><option value="">Todas las categorías</option>${groups.map(g=>`<option ${cat===g[0]?'selected':''}>${g[0]}</option>`).join('')}</select><input placeholder="Buscar producto" value="${esc(q)}" onchange="q=this.value;page=0;render()"><button class="alt" onclick="refresh()">Actualizar mercado</button></div><p class="muted">${all.length} artículos · precios orientativos</p><div class="grid">${list.map(p=>`<div class="card"><div role="button" tabindex="0" style="cursor:pointer" onclick="details(${p.id})" onkeydown="if(event.key==='Enter')details(${p.id})">${pic(p)}<strong>${esc(p.name)}</strong><p class="muted">${states[stateOf(p)]}</p><div class="price">${format(ask(p))}</div></div><button style="width:100%" onclick="startBuy(${p.id})">Negociar</button></div>`).join('')}</div><div class="row" style="justify-content:center"><button class="alt" ${page===0?'disabled':''} onclick="page--;render();scrollTo(0,0)">Anterior</button>${page+1}/${count}<button class="alt" ${page>=count-1?'disabled':''} onclick="page++;render();scrollTo(0,0)">Siguiente</button></div>`}
+if(tab===1)a.innerHTML=`<h2>Productos comprados</h2>${s.inventory.length?s.inventory.map(owned).join(''):'<div class="card">Todavía no has comprado artículos.</div>'}`;
+if(tab===4){let listed=s.inventory.map((x,i)=>({x,i})).filter(y=>y.x.listed);a.innerHTML=`<h2>Mi perfil</h2><div class="card"><p class="muted">ReMarket</p>${editMode?`<label>Nombre <input id="player" maxlength="30" value="${esc(s.name)}"></label><button onclick="rename()">Guardar</button><button class="alt" onclick="editMode=false;render()">Cancelar</button>`:`<h2>${esc(s.name)}</h2><div class="price">${format(s.cash)}</div><p>Saldo disponible</p><button class="alt" onclick="editMode=true;render()">Editar perfil</button>`}</div><button style="width:100%" onclick="chooseAd()">＋ Subir artículo</button><h2 style="margin-top:16px">Mis anuncios (${listed.length})</h2>${listed.length?listed.map(y=>owned(y.x,y.i)).join(''):'<div class="card">Todavía no tienes anuncios publicados.</div>'}<p class="muted">Tu partida se guarda en este navegador.</p><button class="alt" onclick="resetGame()">Reiniciar partida</button>`}
+};
+const oldRename=rename;rename=function(){editMode=false;oldRename()};
+function chooseAd(){let list=s.inventory.map((x,i)=>({x,i})).filter(y=>!y.x.listed);popup(`${top('Subir artículo')}<p>Elige un producto que hayas comprado.</p>${list.length?list.map(({x,i})=>`<div class="card"><strong>${esc(products[x.id].name)}</strong><p>Coste ${format(x.cost)}</p><button onclick="listItem(${i})">Seleccionar</button></div>`).join(''):'<p>No tienes productos pendientes de publicar.</p><button onclick="closeDeal();go(0)">Ir al mercado</button>'}`)}
+listItem=function(i){const x=s.inventory[i];if(!x)return;let p=products[x.id];adIndex=i;adPhoto=x.photo||'';popup(`${top(x.listed?'Modificar anuncio':'Publicar artículo')}<h3>${esc(p.name)}</h3><div id="adpreview">${pic(p,adPhoto)}</div><label>Foto propia (opcional)<input type="file" accept="image/*" onchange="pickAdPhoto(this)"></label><button class="alt" onclick="adPhoto='';$('adpreview').innerHTML=pic(products[s.inventory[adIndex].id])">Quitar foto</button><p>Estado: ${states[x.condition??1]}</p><label>Descripción<textarea id="adtext" rows="3" maxlength="600">${esc(x.desc||desc[x.condition??1])}</textarea></label><label>Precio de venta (€)<input id="adprice" type="number" inputmode="decimal" min="0.01" step="0.01" value="${((x.price||Math.round(x.cost*1.25))/100).toFixed(2)}"></label><p class="muted">Coste de compra: ${format(x.cost)}</p><p id="aderr" style="color:#a22"></p><button id="adsubmit" style="width:100%" onclick="publishAd()">${x.listed?'Guardar cambios':'Publicar anuncio'}</button>`)}
+function pickAdPhoto(input){let file=input.files[0],i=adIndex;if(!file)return;let btn=$('adsubmit');btn.disabled=true;let im=new Image(),url=URL.createObjectURL(file);im.onload=()=>{URL.revokeObjectURL(url);if(adIndex!==i||!$('adsubmit'))return;let c=document.createElement('canvas'),k=Math.min(1,600/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));try{c.getContext('2d').drawImage(im,0,0,c.width,c.height);adPhoto=c.toDataURL('image/jpeg',.7);$('adpreview').innerHTML=pic(products[s.inventory[i].id],adPhoto)}catch(e){$('aderr').textContent='No se pudo procesar esa foto.'}btn.disabled=false};im.onerror=()=>{URL.revokeObjectURL(url);if($('adsubmit')){$('aderr').textContent='No se pudo abrir esa foto.';$('adsubmit').disabled=false}};im.src=url}
+function publishAd(){let x=s.inventory[adIndex],price=cents($('adprice').value);if(!x||!Number.isSafeInteger(price)||price<=0||price>10000000){$('aderr').textContent='Introduce un precio válido.';return}let prev={...x};Object.assign(x,{listed:true,price,desc:$('adtext').value.trim(),photo:adPhoto});try{localStorage.setItem('remarket-v1',JSON.stringify(s));storage=true}catch(e){Object.assign(x,prev);$('aderr').textContent='No se pudo guardar. Prueba sin foto.';return}closeDeal();go(4);note('Anuncio publicado en tu tienda.')}
+function withdraw(i){let x=s.inventory[i];if(!x)return;x.listed=false;save();render();note('Anuncio retirado.')}
+const oldBuy=startBuy,oldSell=startSell,oldFinish=finishDeal;
+startBuy=function(id){oldBuy(id);deal.condition=stateOf(products[id])};
+startSell=function(i){const x=s.inventory[i],p=products[x.id],b=bots[(p.id+s.turn+1)%bots.length],limit=Math.round(marketValue(p,x.condition??1)*b.cap),current=Math.max(1,Math.min(x.price,Math.round(limit*.79)));deal={kind:'sell',i,id:p.id,b,limit,current,round:0,log:[`${b.name}: Te ofrezco ${format(current)}.`]};showDeal()};
+showDeal=function(){let d=deal,p=products[d.id];popup(`${top(p.name)}<p>${d.b.name} · ${d.b.style}</p><div class="chat">${esc(d.log.slice(-6).join('\n\n'))}</div>${d.agreed!=null?`<p>Precio acordado: <strong>${format(d.agreed)}</strong></p><button onclick="finishDeal(deal.agreed)" ${d.kind==='buy'&&d.agreed>s.cash?'disabled':''}>Confirmar ${d.kind==='buy'?'compra':'venta'} por ${format(d.agreed)}</button><button class="alt" onclick="closeDeal()">Cancelar sin cambios</button>`:`<p>Oferta actual: <strong>${format(d.current)}</strong></p><button onclick="agreeOffer()" ${d.kind==='buy'&&d.current>s.cash?'disabled':''}>Aceptar oferta de ${format(d.current)}</button><p style="margin-top:15px">Tu contraoferta (€)</p><div class="row"><input id="offer" type="number" min="0.01" step="0.01" inputmode="decimal" value="${(d.current/100).toFixed(2)}"><button onclick="counter()" ${d.round>=5?'disabled':''}>Enviar</button></div><p class="muted">${d.round}/5 rondas. No se cobra nada hasta confirmar.</p>`}<p id="dealerr" style="color:#a22"></p>`)}
+function agreeOffer(){deal.agreed=deal.current;deal.log.push('Oferta acordada. Confirma el trato.');showDeal()}
+counter=function(){let d=deal,n=cents($('offer').value);if(!d||d.agreed!=null||d.round>=5)return;if(!Number.isSafeInteger(n)||n<=0||n>10000000||(d.kind==='buy'&&n>s.cash)){$('dealerr').textContent='Precio no válido o saldo insuficiente.';return}d.round++;d.log.push(`Tú: ${format(n)}`);if(d.kind==='buy'?n>=d.limit:n<=d.limit){d.agreed=d.kind==='buy'?Math.min(n,d.current):Math.max(n,d.current);d.log.push(`${d.b.name}: Acepto ${format(d.agreed)}. Confirma si estás de acuerdo.`)}else{let step=Math.max(1,Math.round(Math.abs(d.current-d.limit)*.35));d.current=d.kind==='buy'?Math.max(d.limit,d.current-step):Math.min(d.limit,d.current+step);d.log.push(`${d.b.name}: No acepto. Mi contraoferta: ${format(d.current)}.`)}showDeal()};
+finishDeal=function(n){let d=deal;if(!d||d.agreed!==n||!Number.isSafeInteger(n)||n<=0)return;let p=products[d.id],backup=JSON.parse(JSON.stringify(s));if(d.kind==='buy'){if(n>s.cash)return;let c=d.condition??stateOf(p);s.cash-=n;s.inventory.push({id:p.id,cost:n,listed:false,condition:c,desc:desc[c],photo:''});s.history.push({text:`Compra: ${p.name} por ${format(n)}`})}else{let x=s.inventory[d.i];if(!x||!x.listed)return;s.cash+=n;s.inventory.splice(d.i,1);s.history.push({text:`Venta: ${p.name} por ${format(n)}`,profit:n-x.cost})}s.turn++;try{localStorage.setItem('remarket-v1',JSON.stringify(s));storage=true}catch(e){s=backup;$('dealerr').textContent='No se pudo guardar. No se ha cobrado.';return}closeDeal();render();note('¡Trato cerrado! '+format(n))};
 
 render();
 </script>
