@@ -7,10 +7,12 @@
 <title>ReMarket</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#173b38;font:16px system-ui}header{position:sticky;top:0;background:#fff;padding:16px;z-index:2;border-bottom:1px solid #ddd}h1,h2,p{margin:0 0 12px}h1{font-size:25px}main{max-width:850px;margin:auto;padding:16px 12px 100px}button,input,select,textarea{font:inherit;border-radius:12px;padding:12px;border:1px solid #b9cdca}button{background:#096c60;color:white;border:0;cursor:pointer;min-height:44px}button.alt{background:#e4efed;color:#174c45}button:disabled{opacity:.45}nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:center;gap:5px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:3}nav button{font-size:13px;padding:10px 7px;background:#e4efed;color:#174c45}nav button.active{background:#096c60;color:white}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:white;border-radius:16px;padding:13px;box-shadow:0 2px 8px #173b3810;margin-bottom:10px}.pic{font-size:45px;text-align:center;background:#eaf2ef;border-radius:12px;padding:15px}.price{font-size:23px;font-weight:800}.muted{color:#57736e;font-size:13px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}input,select,textarea{max-width:100%;background:white;color:#173b38}input[type=number]{width:120px}textarea{width:100%}#notice{font-size:13px;color:#096c60;min-height:16px}#dialog{position:fixed;inset:0;background:#0008;z-index:5;display:grid;place-items:center;padding:15px}#dialog[hidden]{display:none}#panel{background:white;border-radius:20px;padding:20px;width:min(100%,460px);max-height:85vh;overflow:auto}.chat{background:#edf5f2;padding:12px;border-radius:12px;margin:8px 0;white-space:pre-wrap}@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
-nav button{flex:1;max-width:150px;font-size:11px;padding:8px 3px}label{display:block;margin:10px 0}label input,label textarea{display:block;margin-top:5px}h3{margin:8px 0}.card .pic{overflow:hidden}.pic img{display:block;margin:auto}button{max-width:100%} .adfixed{background:#edf5f2;border:1px solid #d6e8e1;border-radius:12px;padding:12px;margin:12px 0}.adscore,.adquote{background:#f2f7f5;border:1px solid #dcece5;border-radius:12px;padding:12px;margin:10px 0}.admeter{height:8px;background:#d9e3df;border-radius:12px;overflow:hidden;margin:8px 0 12px}.admeter div{height:100%;background:#167c67;border-radius:12px}.adcheck{font-size:13px;margin:7px 0;color:#6b7b76}.adcheck.done{color:#17674f}.adwarning{color:#a12727;font-size:13px}.adquote p,.buyer-card p{margin:6px 0}.adtag{background:#dceee5;color:#165d48;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:700}.adcopy{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.buyer-card{border:1px solid #d9e3df;box-shadow:none}.buyer-card button{margin-top:8px}#panel{max-height:85vh;max-height:85dvh;-webkit-overflow-scrolling:touch}#adtext,#adAudience{width:100%}#adTitle{font-size:16px}nav button{min-width:0;white-space:normal;overflow-wrap:anywhere}</style>
+nav button{flex:1;max-width:150px;font-size:11px;padding:8px 3px}label{display:block;margin:10px 0}label input,label textarea{display:block;margin-top:5px}h3{margin:8px 0}.card .pic{overflow:hidden}.pic img{display:block;margin:auto}button{max-width:100%} .adfixed{background:#edf5f2;border:1px solid #d6e8e1;border-radius:12px;padding:12px;margin:12px 0}.adscore,.adquote{background:#f2f7f5;border:1px solid #dcece5;border-radius:12px;padding:12px;margin:10px 0}.admeter{height:8px;background:#d9e3df;border-radius:12px;overflow:hidden;margin:8px 0 12px}.admeter div{height:100%;background:#167c67;border-radius:12px}.adcheck{font-size:13px;margin:7px 0;color:#6b7b76}.adcheck.done{color:#17674f}.adwarning{color:#a12727;font-size:13px}.adquote p,.buyer-card p{margin:6px 0}.adtag{background:#dceee5;color:#165d48;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:700}.adcopy{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.buyer-card{border:1px solid #d9e3df;box-shadow:none}.buyer-card button{margin-top:8px}#panel{max-height:85vh;max-height:85dvh;-webkit-overflow-scrolling:touch}#adtext,#adAudience{width:100%}#adTitle{font-size:16px}nav button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.account-box{max-width:520px;margin:12px auto}.account-button{width:100%;text-align:left;background:#e4efed;color:#174c45;margin:5px 0}.account-button strong{display:block;font-size:17px}.account-button small{display:block;margin-top:3px}.settings-card{margin-top:16px}.settings-card .row button{flex:1;min-width:120px}.account-input{width:100%}.danger{background:#a33131}.save-status{font-size:13px;color:#17674f}.save-status.error{color:#a12727}.archive-card{border:1px solid #d5e5e0;box-shadow:none}.account-actions{display:grid;gap:8px}.account-error{color:#a12727;white-space:pre-wrap;overflow-wrap:anywhere}.history-date{font-size:12px;color:#57736e;margin-bottom:5px}nav[hidden]{display:none}
+</style>
 <header>
 <div class="row" style="justify-content:space-between"><h1>ReMarket</h1><strong id="balance"></strong></div>
-<div class="row" style="justify-content:space-between"><span class="muted">Compra barato · negocia · vende mejor</span><strong id="playerBadge"></strong><small class="muted">v2.3</small></div>
+<div class="row" style="justify-content:space-between"><span class="muted">Compra barato · negocia · vende mejor</span><strong id="playerBadge"></strong><small class="muted">v2.4</small></div>
 <div id="notice" role="status"></div>
 </header>
 <main id="app"></main>
@@ -48,17 +50,12 @@ return {cash:5000,name:'Jugador',inventory:[],history:[],friends:[],turn:0,uid:D
 }
 
 let s=fresh(),storage=true;
-try{
-let old=localStorage.getItem('remarket-v1');
-if(old)s=JSON.parse(old)
-}catch(e){storage=false}
 
 let tab=0,cat='',q='',deal=null;
 const $=id=>document.getElementById(id);
 
 function save(){
-try{localStorage.setItem('remarket-v1',JSON.stringify(s))}
-catch(e){storage=false}
+try{commitCurrent()}catch(e){storage=false}
 }
 
 function note(t){$('notice').textContent=t}
@@ -349,7 +346,7 @@ const oldRename=rename;rename=function(){editMode=false;oldRename()};
 function chooseAd(){let list=s.inventory.map((x,i)=>({x,i})).filter(y=>!y.x.listed);popup(`${dialogHeading('Subir artículo')}<p>Elige un producto que hayas comprado.</p>${list.length?list.map(({x,i})=>`<div class="card"><strong>${esc(products[x.id].name)}</strong><p>Coste ${format(x.cost)}</p><button onclick="listItem(${i})">Seleccionar</button></div>`).join(''):'<p>No tienes productos pendientes de publicar.</p><button onclick="closeDeal();go(0)">Ir al mercado</button>'}`)}
 listItem=function(i){const x=s.inventory[i];if(!x)return;let p=products[x.id];adIndex=i;adPhoto=x.photo||'';popup(`${dialogHeading(x.listed?'Modificar anuncio':'Publicar artículo')}<h3>${esc(p.name)}</h3><div id="adpreview">${pic(p,adPhoto)}</div><label>Foto propia (opcional)<input type="file" accept="image/*" onchange="pickAdPhoto(this)"></label><button class="alt" onclick="adPhoto='';$('adpreview').innerHTML=pic(products[s.inventory[adIndex].id])">Quitar foto</button><p>Estado: ${states[x.condition??1]}</p><label>Descripción<textarea id="adtext" rows="3" maxlength="600">${esc(x.desc||desc[x.condition??1])}</textarea></label><label>Precio de venta (€)<input id="adprice" type="text" inputmode="decimal" min="0.01" step="0.01" value="${((x.price||Math.round(x.cost*1.25))/100).toFixed(2)}"></label><p class="muted">Coste de compra: ${format(x.cost)}</p><p id="aderr" style="color:#a22"></p><button id="adsubmit" style="width:100%" onclick="publishAd()">${x.listed?'Guardar cambios':'Publicar anuncio'}</button>`)}
 function pickAdPhoto(input){let file=input.files[0],i=adIndex;if(!file)return;let btn=$('adsubmit');btn.disabled=true;let im=new Image(),url=URL.createObjectURL(file);im.onload=()=>{URL.revokeObjectURL(url);if(adIndex!==i||!$('adsubmit'))return;let c=document.createElement('canvas'),k=Math.min(1,600/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));try{c.getContext('2d').drawImage(im,0,0,c.width,c.height);adPhoto=c.toDataURL('image/jpeg',.7);$('adpreview').innerHTML=pic(products[s.inventory[i].id],adPhoto)}catch(e){$('aderr').textContent='No se pudo procesar esa foto.'}btn.disabled=false};im.onerror=()=>{URL.revokeObjectURL(url);if($('adsubmit')){$('aderr').textContent='No se pudo abrir esa foto.';$('adsubmit').disabled=false}};im.src=url}
-function publishAd(){let x=s.inventory[adIndex],price=cents($('adprice').value);if(!x||!Number.isSafeInteger(price)||price<=0||price>10000000){$('aderr').textContent='Introduce un precio válido.';return}let prev={...x};Object.assign(x,{listed:true,price,desc:$('adtext').value.trim(),photo:adPhoto});try{localStorage.setItem('remarket-v1',JSON.stringify(s));storage=true}catch(e){Object.assign(x,prev);$('aderr').textContent='No se pudo guardar. Prueba sin foto.';return}closeDeal();go(4);note('Anuncio publicado en tu tienda.')}
+function publishAd(){let x=s.inventory[adIndex],price=cents($('adprice').value);if(!x||!Number.isSafeInteger(price)||price<=0||price>10000000){$('aderr').textContent='Introduce un precio válido.';return}let prev={...x};Object.assign(x,{listed:true,price,desc:$('adtext').value.trim(),photo:adPhoto});try{commitCurrent()}catch(e){Object.assign(x,prev);$('aderr').textContent='No se pudo guardar. Prueba sin foto.';return}closeDeal();go(4);note('Anuncio publicado en tu tienda.')}
 function withdraw(i){let x=s.inventory[i];if(!x)return;x.listed=false;save();render();note('Anuncio retirado.')}
 const oldBuy=startBuy,oldSell=startSell,oldFinish=finishDeal;
 startBuy=function(id){oldBuy(id);deal.condition=stateOf(products[id])};
@@ -357,7 +354,7 @@ startSell=function(i){const x=s.inventory[i],p=products[x.id],b=bots[(p.id+s.tur
 showDeal=function(){let d=deal,p=products[d.id];popup(`${dialogHeading(p.name)}<p>${d.b.name} · ${d.b.style}</p><div class="chat">${esc(d.log.slice(-6).join('\n\n'))}</div>${d.agreed!=null?`<p>Precio acordado: <strong>${format(d.agreed)}</strong></p><button onclick="finishDeal(deal.agreed)" ${d.kind==='buy'&&d.agreed>s.cash?'disabled':''}>Confirmar ${d.kind==='buy'?'compra':'venta'} por ${format(d.agreed)}</button><button class="alt" onclick="closeDeal()">Cancelar sin cambios</button>`:`<p>Oferta actual: <strong>${format(d.current)}</strong></p><button onclick="agreeOffer()" ${d.kind==='buy'&&d.current>s.cash?'disabled':''}>Aceptar oferta de ${format(d.current)}</button><p style="margin-top:15px">Tu contraoferta (€)</p><div class="row"><input id="offer" type="text" inputmode="decimal" placeholder="Ej. 25,50" value=""><button onclick="counter()" ${d.round>=5?'disabled':''}>Enviar</button></div><p class="muted">${d.round}/5 rondas. No se cobra nada hasta confirmar.</p>`}<p id="dealerr" style="color:#a22"></p>`)}
 function agreeOffer(){deal.agreed=deal.current;deal.log.push('Oferta acordada. Confirma el trato.');showDeal()}
 counter=function(){let d=deal,n=cents($('offer').value);if(!d||d.agreed!=null||d.round>=5)return;if(!Number.isSafeInteger(n)||n<=0||n>10000000||(d.kind==='buy'&&n>s.cash)){$('dealerr').textContent='Precio no válido o saldo insuficiente.';return}d.round++;d.log.push(`Tú: ${format(n)}`);if(d.kind==='buy'?n>=d.limit:n<=d.limit){d.agreed=d.kind==='buy'?Math.min(n,d.current):Math.max(n,d.current);d.log.push(`${d.b.name}: Acepto ${format(d.agreed)}. Confirma si estás de acuerdo.`)}else{let step=Math.max(1,Math.round(Math.abs(d.current-d.limit)*.35));d.current=d.kind==='buy'?Math.max(d.limit,d.current-step):Math.min(d.limit,d.current+step);d.log.push(`${d.b.name}: No acepto. Mi contraoferta: ${format(d.current)}.`)}showDeal()};
-finishDeal=function(n){let d=deal;if(!d||d.agreed!==n||!Number.isSafeInteger(n)||n<=0)return;let p=products[d.id],backup=JSON.parse(JSON.stringify(s));if(d.kind==='buy'){if(n>s.cash)return;let c=d.condition??stateOf(p);s.cash-=n;s.inventory.push({id:p.id,cost:n,listed:false,condition:c,desc:desc[c],photo:''});s.history.push({text:`Compra: ${p.name} por ${format(n)}`})}else{let x=s.inventory[d.i];if(!x||!x.listed)return;s.cash+=n;s.inventory.splice(d.i,1);s.history.push({text:`Venta: ${p.name} por ${format(n)}`,profit:n-x.cost})}s.turn++;try{localStorage.setItem('remarket-v1',JSON.stringify(s));storage=true}catch(e){s=backup;$('dealerr').textContent='No se pudo guardar. No se ha cobrado.';return}closeDeal();render();note('¡Trato cerrado! '+format(n))};
+finishDeal=function(n){let d=deal;if(!d||d.agreed!==n||!Number.isSafeInteger(n)||n<=0)return;let p=products[d.id],backup=JSON.parse(JSON.stringify(s));if(d.kind==='buy'){if(n>s.cash)return;let c=d.condition??stateOf(p);s.cash-=n;s.inventory.push({id:p.id,cost:n,listed:false,condition:c,desc:desc[c],photo:''});s.history.push({text:`Compra: ${p.name} por ${format(n)}`,date:new Date().toISOString()})}else{let x=s.inventory[d.i];if(!x||!x.listed)return;s.cash+=n;s.inventory.splice(d.i,1);s.history.push({text:`Venta: ${p.name} por ${format(n)}`,profit:n-x.cost,date:new Date().toISOString()})}s.turn++;try{commitCurrent()}catch(e){s=backup;$('dealerr').textContent='No se pudo guardar. No se ha cobrado.';return}closeDeal();render();note('¡Trato cerrado! '+format(n))};
 
 
 // ReMarket 2.3 — Marketing responsable y compradores con distintas prioridades.
@@ -460,7 +457,7 @@ publishAd=function(){
  if(!buyerProfiles.some(b=>b.key===audience))audience='todos';
  let prev={...x},was=x.listed;
  Object.assign(x,{listed:true,price,title,desc:bodyText,photo:adPhoto,audience});
- try{localStorage.setItem('remarket-v1',JSON.stringify(s));storage=true}catch(e){s.inventory[adIndex]=prev;$('aderr').textContent='No se pudo guardar. Prueba sin foto.';return}
+ try{commitCurrent()}catch(e){s.inventory[adIndex]=prev;$('aderr').textContent='No se pudo guardar. Prueba sin foto.';return}
  closeDeal();go(4);note(was?'Anuncio mejorado. Compara las ofertas de los clientes.':'Anuncio publicado. Ya puedes comparar compradores.');
 };
 owned=function(x,i){
@@ -483,6 +480,256 @@ startSell=function(i,k){
  showDeal();
 };
 
+
+// ReMarket 2.4 — Perfiles locales, guardado transaccional y partidas archivadas.
+const PLAYER_STORE='remarket-players-v1', LEGACY_STORE='remarket-v1';
+let db={version:1,activeId:null,players:[]}, dbRaw=null, activeId=null;
+let choosing=false, pendingLegacy=null, storageProblem='', savedTime=null, pendingImport=null;
+const clone=x=>JSON.parse(JSON.stringify(x));
+const stamp=()=>new Date().toISOString();
+const validNum=n=>Number.isSafeInteger(n)&&n>=0;
+const validId=id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(id);
+function validName(n){return typeof n==='string'&&n.trim().length>=2&&n.trim().length<=30}
+function normalizedState(raw){
+ if(!raw||!validNum(raw.cash)||!validNum(raw.turn)||!validId(raw.uid)||typeof raw.name!=='string'||!Array.isArray(raw.inventory)||!Array.isArray(raw.history)||!Array.isArray(raw.friends))throw Error('Partida no válida');
+ const x=clone(raw);
+ x.name=x.name.trim().slice(0,30)||'Jugador';
+ x.inventory=x.inventory.map(v=>{
+  if(!v||!Number.isInteger(v.id)||!products[v.id]||!validNum(v.cost)||v.cost<1)throw Error('Producto no válido');
+  let condition=Number.isInteger(v.condition)&&v.condition>=0&&v.condition<4?v.condition:1;
+  let listed=!!v.listed&&validNum(v.price)&&v.price>0;
+  let photo=typeof v.photo==='string'&&/^data:image\/(?:jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(v.photo)?v.photo:'';
+  return {id:v.id,cost:v.cost,listed,condition,price:validNum(v.price)?v.price:undefined,title:typeof v.title==='string'?v.title.slice(0,80):undefined,desc:typeof v.desc==='string'?v.desc.slice(0,600):desc[condition],photo,audience:buyerProfiles.some(b=>b.key===v.audience)?v.audience:'todos'};
+ });
+ x.history=x.history.map(h=>{
+  if(!h||typeof h.text!=='string'||(h.profit!==undefined&&!Number.isSafeInteger(h.profit)))throw Error('Historial no válido');
+  return {text:h.text,profit:h.profit,date:typeof h.date==='string'?h.date:undefined};
+ });
+ x.friends=x.friends.filter(f=>f&&validId(f.uid)&&typeof f.name==='string'&&validNum(f.cash)).map(f=>({uid:f.uid,name:f.name.slice(0,30),cash:f.cash}));
+ return x;
+}
+function validatePlayer(p){
+ if(!p||!validId(p.id)||!validName(p.name)||!Array.isArray(p.archives))throw Error('Perfil no válido');
+ const state=normalizedState(p.state);
+ if(state.uid!==p.id)throw Error('Identidad no válida');
+ state.name=p.name.trim();
+ const archives=p.archives.map(a=>{
+  if(!a||!validId(a.id)||typeof a.date!=='string')throw Error('Archivo no válido');
+  const st=normalizedState(a.state);if(st.uid!==p.id)throw Error('Archivo de otro jugador');
+  return {id:a.id,date:a.date,reason:typeof a.reason==='string'?a.reason.slice(0,80):'Partida anterior',state:st};
+ });
+ if(new Set(archives.map(a=>a.id)).size!==archives.length)throw Error('Archivos duplicados');
+ return {id:p.id,name:state.name,state,archives,updatedAt:typeof p.updatedAt==='string'?p.updatedAt:stamp()};
+}
+function nameKey(n){return n.trim().normalize('NFC').toLocaleLowerCase('es')}
+function validateDB(raw){
+ if(!raw||raw.version!==1||!Array.isArray(raw.players))throw Error('Datos no válidos');
+ const players=raw.players.map(validatePlayer);
+ if(new Set(players.map(p=>p.id)).size!==players.length||new Set(players.map(p=>nameKey(p.name))).size!==players.length)throw Error('Perfiles duplicados');
+ return {version:1,activeId:players.some(p=>p.id===raw.activeId)?raw.activeId:null,players};
+}
+function activePlayer(){return db.players.find(p=>p.id===activeId)}
+function writeDB(next){
+ try{
+  if(localStorage.getItem(PLAYER_STORE)!==dbRaw)throw Error('La partida ha cambiado en otra pestaña. Vuelve a abrir ReMarket antes de continuar.');
+  const raw=JSON.stringify(next);
+  localStorage.setItem(PLAYER_STORE,raw);
+  dbRaw=raw;db=next;storage=true;storageProblem='';
+ }catch(e){storage=false;storageProblem=e.message&&e.message.includes('otra pestaña')?e.message:'No se han guardado los cambios. Comprueba el espacio del navegador y vuelve a intentarlo.';throw Error(storageProblem)}
+}
+function commitCurrent(){
+ const p=activePlayer();if(!p)throw Error('Elige un usuario antes de jugar.');
+ const updated={...p,name:s.name,state:clone(s),updatedAt:stamp()};
+ const next={...db,activeId,players:db.players.map(x=>x.id===activeId?updated:x)};
+ writeDB(next);savedTime=updated.updatedAt;
+}
+function setActive(id){
+ const p=db.players.find(p=>p.id===id);if(!p)return;
+ activeId=p.id;s=clone(p.state);savedTime=p.updatedAt;choosing=false;editMode=false;
+ tab=0;cat='';q='';page=0;deal=null;adIndex=-1;closeDeal();
+}
+function createProfileData(name,state){
+ const st=state?clone(state):fresh();st.name=name;
+ return {id:st.uid,name,state:st,archives:[],updatedAt:stamp()};
+}
+function initProfiles(){
+ try{
+  dbRaw=localStorage.getItem(PLAYER_STORE);
+  if(dbRaw!==null){db=validateDB(JSON.parse(dbRaw));if(db.activeId)setActive(db.activeId);return}
+  const old=localStorage.getItem(LEGACY_STORE);
+  if(old!==null){
+   pendingLegacy=normalizedState(JSON.parse(old));
+   if(validName(pendingLegacy.name)&&nameKey(pendingLegacy.name)!=='jugador'){
+    const p=createProfileData(pendingLegacy.name,pendingLegacy);
+    writeDB({version:1,activeId:p.id,players:[p]});pendingLegacy=null;setActive(p.id);
+   }
+  }
+ }catch(e){storage=false;storageProblem=storageProblem||'No se ha podido abrir el guardado existente. No se ha borrado ningún dato. Prueba en el navegador habitual o recupera una copia.'}
+}
+function displayDate(v){if(!v)return 'Fecha no disponible';const d=new Date(v);return Number.isNaN(d.getTime())?'Fecha no disponible':d.toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'})}
+function accountError(t){const e=$('accountError');if(e)e.textContent=t;else note(t)}
+function checkName(name,except){
+ if(!validName(name))return 'Escribe un nombre de usuario de entre 2 y 30 caracteres.';
+ if(nameKey(name)==='jugador')return 'Elige un nombre distinto de Jugador.';
+ if(db.players.some(p=>p.id!==except&&nameKey(p.name)===nameKey(name)))return 'Ese nombre ya existe. Selecciónalo en la lista.';
+ return '';
+}
+function makeAccount(){
+ const n=$('accountName').value.trim(),err=checkName(n);
+ if(err){accountError(err);return}
+ if(dbRaw!==null&&!db.players.length&&!storage){accountError('Hay un guardado que no se ha podido leer. No se sobrescribirá.');return}
+ const p=createProfileData(n,pendingLegacy);
+ try{writeDB({...db,activeId:p.id,players:[...db.players,p]})}catch(e){accountError(e.message);return}
+ const restored=!!pendingLegacy;pendingLegacy=null;setActive(p.id);render();note(restored?'Perfil creado con tu partida anterior intacta.':'Usuario creado. Empiezas con 50 €.');
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+}
+function enterProfile(id){
+ if(!db.players.some(p=>p.id===id))return;
+ try{writeDB({...db,activeId:id})}catch(e){accountError(e.message);return}
+ setActive(id);render();note('Partida recuperada: '+format(s.cash));
+}
+function chooseProfiles(){
+ choosing=true;closeDeal();render();scrollTo(0,0);
+}
+function cancelChoose(){if(activeId){choosing=false;render()}}
+function signOut(){
+ try{writeDB({...db,activeId:null})}catch(e){note(e.message);render();return}
+ activeId=null;choosing=false;s=fresh();closeDeal();render();note('Sesión local cerrada. Tu partida sigue guardada.');
+}
+function accountScreen(){
+ $('balance').textContent='';$('playerBadge').textContent='';$('nav').hidden=true;$('nav').innerHTML='';
+ let legacy=pendingLegacy?' <div class="adfixed"><strong>Tu partida anterior sigue aquí.</strong><p>Saldo: '+format(pendingLegacy.cash)+' · '+pendingLegacy.history.length+' operaciones. Elige un usuario para conservarla.</p></div>':'';
+ let playerButtons=db.players.map(p=>'<button class="account-button" onclick="enterProfile(\''+esc(p.id)+'\')"><strong>'+esc(p.name)+'</strong><small>'+format(p.state.cash)+' · '+p.state.history.length+' operaciones</small><small>'+esc(displayDate(p.updatedAt))+'</small></button>').join('');
+ $('app').innerHTML='<div class="account-box"><h2>'+(db.players.length?'¿Quién va a jugar?':'Crea tu usuario')+'</h2><p>Tu saldo, productos, anuncios e historial se guardan por jugador.</p>'+legacy+
+ (storageProblem?'<p class="account-error">'+esc(storageProblem)+'</p>':'')+
+ (playerButtons?'<div class="card"><h3>Usuarios guardados</h3>'+playerButtons+'</div>':'')+
+ '<form class="card" onsubmit="event.preventDefault();makeAccount()"><h3>'+(pendingLegacy?'Conservar mi partida':'Nuevo jugador')+'</h3><label>Nombre de usuario<input class="account-input" id="accountName" maxlength="30" minlength="2" autocomplete="nickname" required placeholder="Ej. Miguel" value="'+(pendingLegacy&&nameKey(pendingLegacy.name)!=='jugador'?esc(pendingLegacy.name):'')+'"></label><button style="width:100%" type="submit">'+(pendingLegacy?'Guardar usuario y continuar':'Crear usuario y jugar')+'</button></form>'+
+ '<p id="accountError" class="account-error" role="status"></p><div class="account-actions"><button class="alt" onclick="openBackupImport()">Recuperar copia de seguridad</button>'+ (activeId?'<button class="alt" onclick="cancelChoose()">Volver a mi partida</button>':'')+'</div><p class="muted" style="margin-top:12px">Los usuarios son locales: abre siempre el juego en el mismo navegador. Guarda una copia para llevar tu partida a otro dispositivo.</p></div>';
+}
+const renderMarketing=render;
+render=function(){
+ if(!activeId||choosing){accountScreen();return}
+ $('nav').hidden=false;renderMarketing();
+ const p=activePlayer(),a=$('app');
+ if(tab===2){
+  const profit=s.history.reduce((total,x)=>total+(x.profit||0),0);
+  a.innerHTML='<h2>Historial de '+esc(s.name)+'</h2><div class="card">Beneficio realizado: <strong>'+format(profit)+'</strong><br>Operaciones: '+s.history.length+'</div>'+
+  (s.history.length?s.history.slice().reverse().map(historyEntry).join(''):'<div class="card">Aún no tienes operaciones en esta partida.</div>')+
+  '<button class="alt" onclick="showArchives()">Partidas anteriores ('+p.archives.length+')</button>';
+ }
+ if(tab===4){
+  const listed=s.inventory.map((x,i)=>({x,i})).filter(y=>y.x.listed);
+  a.innerHTML='<h2>Mi perfil</h2><div class="card">'+(editMode?'<label>Nombre de usuario<input id="player" maxlength="30" value="'+esc(s.name)+'"></label><button onclick="rename()">Guardar</button> <button class="alt" onclick="editMode=false;render()">Cancelar</button>':'<h2>'+esc(s.name)+'</h2><div class="price">'+format(s.cash)+'</div><p>Saldo disponible</p><button class="alt" onclick="editMode=true;render()">Editar perfil</button>')+
+  '<p style="margin:12px 0 0" class="save-status '+(storage?'':'error')+'">'+(storage?'✓ Guardado automáticamente · '+esc(displayDate(savedTime)):esc(storageProblem||'Guardado no disponible'))+'</p></div>'+
+  '<button style="width:100%" onclick="chooseAd()">＋ Subir artículo</button><h2 style="margin-top:16px">Mis anuncios ('+listed.length+')</h2>'+(listed.length?listed.map(y=>owned(y.x,y.i)).join(''):'<div class="card">Todavía no tienes anuncios publicados.</div>')+
+  '<div class="card settings-card"><h3>Mi partida</h3><p class="muted">Saldo, productos, anuncios e historial guardados en este navegador. La copia de seguridad permite conservarlos fuera de él.</p><div class="account-actions"><button class="alt" onclick="exportBackup()">Guardar copia de seguridad</button><button class="alt" onclick="openBackupImport()">Recuperar copia de seguridad</button><button class="alt" onclick="showArchives()">Partidas anteriores ('+p.archives.length+')</button><button class="alt" onclick="chooseProfiles()">Cambiar de jugador</button><button class="alt" onclick="signOut()">Cerrar sesión local</button><button class="danger" onclick="resetGame()">Reiniciar partida</button></div></div>';
+ }
+}
+function historyEntry(x){return '<div class="card">'+(x.date?'<div class="history-date">'+esc(displayDate(x.date))+'</div>':'')+esc(x.text)+(x.profit!==undefined?'<div>Resultado: '+format(x.profit)+'</div>':'')+'</div>'}
+save=function(){
+ try{commitCurrent();return true}catch(e){const p=activePlayer();if(p)s=clone(p.state);note(e.message);return false}
+};
+refresh=function(){s.turn++;if(save()){render();note('El mercado ha cambiado. Busca nuevas oportunidades.')}else render()};
+withdraw=function(i){let x=s.inventory[i];if(!x)return;x.listed=false;if(save()){render();note('Anuncio retirado.')}else render()};
+rename=function(){
+ const name=$('player').value.trim(),err=checkName(name,activeId);
+ if(err){note(err);return}
+ s.name=name;editMode=false;if(save()){render();note('Perfil guardado')}else render();
+};
+importScore=function(){
+ try{
+ let code=$('score').value.trim();
+ if(!code.startsWith('RM1-'))throw 0;
+ let r=JSON.parse(decodeURIComponent(escape(atob(code.slice(4)))));
+ if(!validId(r.uid)||typeof r.name!=='string'||!validNum(r.cash)||r.uid===s.uid)throw 0;
+ s.friends=s.friends.filter(x=>x.uid!==r.uid);
+ s.friends.push({uid:r.uid,name:r.name.slice(0,30),cash:r.cash});
+ if(save()){render();note('Resultado importado')}else render();
+ }catch(e){note('Código no válido o es tu propio resultado')}
+};
+function archiveSnapshot(st,reason){return {id:fresh().uid,date:stamp(),reason,state:clone(st)}}
+resetGame=function(){
+ const p=activePlayer();if(!p)return;deal=null;
+ popup(dialogHeading('¿Reiniciar tu partida?')+
+ '<p>Estás jugando como <strong>'+esc(s.name)+'</strong>.</p><div class="adfixed"><strong>Partida actual</strong><p>Saldo '+format(s.cash)+' · '+s.history.length+' operaciones · '+s.inventory.length+' productos.</p></div><p>Empezarás con 50 €. Tu partida actual quedará archivada, con su saldo, productos y todo su historial. Tu usuario no cambia.</p><div class="account-actions"><button class="alt" onclick="closeDeal()">Cancelar, seguir jugando</button><button class="danger" onclick="confirmReset()">Sí, reiniciar y archivar</button></div><p class="account-error" id="accountError" role="status"></p>');
+};
+function confirmReset(){
+ const p=activePlayer();if(!p)return;
+ const st=fresh();st.uid=p.id;st.name=p.name;st.friends=clone(s.friends);
+ const updated={...p,state:st,archives:[...p.archives,archiveSnapshot(s,'Reinicio de partida')],updatedAt:stamp()};
+ try{writeDB({...db,players:db.players.map(x=>x.id===p.id?updated:x)})}catch(e){accountError(e.message);return}
+ setActive(p.id);render();note('Nueva partida: 50 €. La anterior está archivada.');
+}
+function showArchives(){
+ const p=activePlayer();if(!p)return;
+ popup(dialogHeading('Partidas anteriores')+'<p class="muted">Todas las partidas archivadas de '+esc(p.name)+'.</p>'+
+ (p.archives.length?p.archives.slice().reverse().map(a=>'<div class="card archive-card"><strong>'+format(a.state.cash)+'</strong> · '+a.state.history.length+' operaciones<p class="muted">'+esc(displayDate(a.date))+' · '+esc(a.reason)+'</p><div class="row"><button class="alt" onclick="viewArchive(\''+esc(a.id)+'\')">Ver historial</button><button class="alt" onclick="askRestoreArchive(\''+esc(a.id)+'\')">Recuperar partida</button></div></div>').join(''):'<p>No hay partidas archivadas todavía.</p>'));
+}
+function viewArchive(id){
+ const a=activePlayer()?.archives.find(a=>a.id===id);if(!a)return;
+ popup(dialogHeading('Historial archivado')+'<p><strong>'+format(a.state.cash)+'</strong> · '+a.state.history.length+' operaciones · '+a.state.inventory.length+' productos</p><p class="muted">'+esc(displayDate(a.date))+'</p>'+a.state.history.slice().reverse().map(historyEntry).join('')+'<button class="alt" onclick="showArchives()">Volver a partidas anteriores</button>');
+}
+function askRestoreArchive(id){
+ const a=activePlayer()?.archives.find(a=>a.id===id);if(!a)return;
+ popup(dialogHeading('Recuperar partida')+'<p>Recuperarás el saldo de '+format(a.state.cash)+', sus productos, historial y anuncios. Tu partida actual se archivará sin perder datos.</p><div class="account-actions"><button class="alt" onclick="showArchives()">Cancelar</button><button onclick="restoreArchive(\''+esc(id)+'\')">Confirmar recuperación</button></div><p id="accountError" class="account-error" role="status"></p>');
+}
+function restoreArchive(id){
+ const p=activePlayer(),a=p?.archives.find(x=>x.id===id);if(!a)return;
+ const st=clone(a.state);st.name=p.name;st.friends=clone(s.friends);
+ const updated={...p,state:st,archives:[...p.archives.filter(x=>x.id!==id),archiveSnapshot(s,'Cambio de partida')],updatedAt:stamp()};
+ try{writeDB({...db,players:db.players.map(x=>x.id===p.id?updated:x)})}catch(e){accountError(e.message);return}
+ setActive(p.id);render();note('Partida recuperada: '+format(s.cash));
+}
+function exportBackup(){
+ const p=activePlayer();if(!p)return;
+ const data=JSON.stringify({format:'ReMarket-Backup-1',player:p});
+ const f=new Blob([data],{type:'application/json'});
+ const url=URL.createObjectURL(f),a=document.createElement('a');
+ a.href=url;a.download='ReMarket-'+p.id+'-'+new Date().toISOString().slice(0,10)+'.json';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ note('Copia preparada. Guárdala en Archivos o en un lugar privado.');
+}
+function openBackupImport(){
+ if(pendingLegacy){accountError('Primero asigna un nombre a la partida anterior para que no se pierda. Después podrás recuperar otra copia.');return}
+ pendingImport=null;deal=null;
+ popup(dialogHeading('Recuperar copia de seguridad')+'<p>Elige un archivo de copia de ReMarket (.json) que guardaste antes.</p><label>Archivo de copia<input id="backupFile" type="file" accept=".json,application/json" onchange="readBackup(this)"></label><p class="muted">No se modifica ninguna partida hasta que confirmes.</p><p id="accountError" class="account-error" role="status"></p><div id="backupPreview"></div>');
+}
+async function readBackup(input){
+ const f=input.files[0];pendingImport=null;$('backupPreview').innerHTML='';accountError('');
+ if(!f)return;
+ try{
+  if(f.size>20*1024*1024)throw Error('size');
+  const obj=JSON.parse(await f.text());
+  if(obj.format!=='ReMarket-Backup-1')throw Error('format');
+  const p=validatePlayer(obj.player);
+  if(!$('backupPreview'))return;
+  pendingImport=p;
+  const same=db.players.find(x=>x.id===p.id);
+  if(!same&&checkName(p.name,p.id)){$('backupPreview').innerHTML='<p>La copia pertenece a '+esc(p.name)+'. Elige otro nombre de usuario para recuperarla aquí.</p><label>Nombre<input id="restoreName" maxlength="30" value="'+esc(p.name)+'"></label>'}
+  $('backupPreview').innerHTML+='<div class="adfixed"><strong>'+esc(p.name)+' · '+format(p.state.cash)+'</strong><p>'+p.state.history.length+' operaciones · '+p.archives.length+' partidas archivadas</p><p class="muted">'+esc(displayDate(p.updatedAt))+'</p></div>'+(same?'<p>La partida actual de este usuario se archivará antes de recuperar la copia.</p>':'<p>Se creará un usuario local con los datos de la copia.</p>')+'<button onclick="confirmBackupImport()">Confirmar recuperación</button>';
+ }catch(e){accountError('El archivo no es una copia válida de ReMarket.')}
+}
+function confirmBackupImport(){
+ if(!pendingImport)return;
+ if(dbRaw!==null&&!db.players.length&&!storage){accountError('El guardado existente no se puede leer. No se sobrescribirá.');return}
+ const imported=clone(pendingImport),existing=db.players.find(p=>p.id===imported.id);
+ if(existing){
+  imported.name=existing.name;imported.state.name=existing.name;
+  const all=[...existing.archives,...imported.archives,archiveSnapshot(existing.state,'Antes de recuperar copia')];
+  imported.archives=Array.from(new Map(all.map(a=>[a.id,a])).values());
+ }else{
+  const name=$('restoreName')?$('restoreName').value.trim():imported.name,err=checkName(name,imported.id);
+  if(err){accountError(err);return}imported.name=name;imported.state.name=name;
+ }
+ imported.updatedAt=stamp();
+ try{writeDB({...db,activeId:imported.id,players:[...db.players.filter(p=>p.id!==imported.id),imported]})}catch(e){accountError(e.message);return}
+ pendingImport=null;setActive(imported.id);render();note('Copia recuperada: '+format(s.cash));
+}
+window.addEventListener('storage',e=>{
+ if(e.key===PLAYER_STORE&&e.newValue!==dbRaw){storage=false;storageProblem='La partida ha cambiado en otra pestaña. Vuelve a abrir ReMarket antes de continuar.';note(storageProblem);}
+});
+initProfiles();
 render();
+
 </script>
 </html>
