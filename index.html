@@ -7,10 +7,10 @@
 <title>ReMarket</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#173b38;font:16px system-ui}header{position:sticky;top:0;background:#fff;padding:16px;z-index:2;border-bottom:1px solid #ddd}h1,h2,p{margin:0 0 12px}h1{font-size:25px}main{max-width:850px;margin:auto;padding:16px 12px 100px}button,input,select,textarea{font:inherit;border-radius:12px;padding:12px;border:1px solid #b9cdca}button{background:#096c60;color:white;border:0;cursor:pointer;min-height:44px}button.alt{background:#e4efed;color:#174c45}button:disabled{opacity:.45}nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:center;gap:5px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:3}nav button{font-size:13px;padding:10px 7px;background:#e4efed;color:#174c45}nav button.active{background:#096c60;color:white}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:white;border-radius:16px;padding:13px;box-shadow:0 2px 8px #173b3810;margin-bottom:10px}.pic{font-size:45px;text-align:center;background:#eaf2ef;border-radius:12px;padding:15px}.price{font-size:23px;font-weight:800}.muted{color:#57736e;font-size:13px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}input,select,textarea{max-width:100%;background:white;color:#173b38}input[type=number]{width:120px}textarea{width:100%}#notice{font-size:13px;color:#096c60;min-height:16px}#dialog{position:fixed;inset:0;background:#0008;z-index:5;display:grid;place-items:center;padding:15px}#dialog[hidden]{display:none}#panel{background:white;border-radius:20px;padding:20px;width:min(100%,460px);max-height:85vh;overflow:auto}.chat{background:#edf5f2;padding:12px;border-radius:12px;margin:8px 0;white-space:pre-wrap}@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
-nav button{flex:1;max-width:150px;font-size:11px;padding:8px 3px}label{display:block;margin:10px 0}label input,label textarea{display:block;margin-top:5px}h3{margin:8px 0}.card .pic{overflow:hidden}.pic img{display:block;margin:auto}button{max-width:100%}</style>
+nav button{flex:1;max-width:150px;font-size:11px;padding:8px 3px}label{display:block;margin:10px 0}label input,label textarea{display:block;margin-top:5px}h3{margin:8px 0}.card .pic{overflow:hidden}.pic img{display:block;margin:auto}button{max-width:100%} .adfixed{background:#edf5f2;border:1px solid #d6e8e1;border-radius:12px;padding:12px;margin:12px 0}.adscore,.adquote{background:#f2f7f5;border:1px solid #dcece5;border-radius:12px;padding:12px;margin:10px 0}.admeter{height:8px;background:#d9e3df;border-radius:12px;overflow:hidden;margin:8px 0 12px}.admeter div{height:100%;background:#167c67;border-radius:12px}.adcheck{font-size:13px;margin:7px 0;color:#6b7b76}.adcheck.done{color:#17674f}.adwarning{color:#a12727;font-size:13px}.adquote p,.buyer-card p{margin:6px 0}.adtag{background:#dceee5;color:#165d48;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:700}.adcopy{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.buyer-card{border:1px solid #d9e3df;box-shadow:none}.buyer-card button{margin-top:8px}#panel{max-height:85vh;max-height:85dvh;-webkit-overflow-scrolling:touch}#adtext,#adAudience{width:100%}#adTitle{font-size:16px}nav button{min-width:0;white-space:normal;overflow-wrap:anywhere}</style>
 <header>
 <div class="row" style="justify-content:space-between"><h1>ReMarket</h1><strong id="balance"></strong></div>
-<div class="row" style="justify-content:space-between"><span class="muted">Compra barato · negocia · vende mejor</span><strong id="playerBadge"></strong><small class="muted">v2.2</small></div>
+<div class="row" style="justify-content:space-between"><span class="muted">Compra barato · negocia · vende mejor</span><strong id="playerBadge"></strong><small class="muted">v2.3</small></div>
 <div id="notice" role="status"></div>
 </header>
 <main id="app"></main>
@@ -358,6 +358,130 @@ showDeal=function(){let d=deal,p=products[d.id];popup(`${dialogHeading(p.name)}<
 function agreeOffer(){deal.agreed=deal.current;deal.log.push('Oferta acordada. Confirma el trato.');showDeal()}
 counter=function(){let d=deal,n=cents($('offer').value);if(!d||d.agreed!=null||d.round>=5)return;if(!Number.isSafeInteger(n)||n<=0||n>10000000||(d.kind==='buy'&&n>s.cash)){$('dealerr').textContent='Precio no válido o saldo insuficiente.';return}d.round++;d.log.push(`Tú: ${format(n)}`);if(d.kind==='buy'?n>=d.limit:n<=d.limit){d.agreed=d.kind==='buy'?Math.min(n,d.current):Math.max(n,d.current);d.log.push(`${d.b.name}: Acepto ${format(d.agreed)}. Confirma si estás de acuerdo.`)}else{let step=Math.max(1,Math.round(Math.abs(d.current-d.limit)*.35));d.current=d.kind==='buy'?Math.max(d.limit,d.current-step):Math.min(d.limit,d.current+step);d.log.push(`${d.b.name}: No acepto. Mi contraoferta: ${format(d.current)}.`)}showDeal()};
 finishDeal=function(n){let d=deal;if(!d||d.agreed!==n||!Number.isSafeInteger(n)||n<=0)return;let p=products[d.id],backup=JSON.parse(JSON.stringify(s));if(d.kind==='buy'){if(n>s.cash)return;let c=d.condition??stateOf(p);s.cash-=n;s.inventory.push({id:p.id,cost:n,listed:false,condition:c,desc:desc[c],photo:''});s.history.push({text:`Compra: ${p.name} por ${format(n)}`})}else{let x=s.inventory[d.i];if(!x||!x.listed)return;s.cash+=n;s.inventory.splice(d.i,1);s.history.push({text:`Venta: ${p.name} por ${format(n)}`,profit:n-x.cost})}s.turn++;try{localStorage.setItem('remarket-v1',JSON.stringify(s));storage=true}catch(e){s=backup;$('dealerr').textContent='No se pudo guardar. No se ha cobrado.';return}closeDeal();render();note('¡Trato cerrado! '+format(n))};
+
+
+// ReMarket 2.3 — Marketing responsable y compradores con distintas prioridades.
+const buyerProfiles=[
+{name:'Álex',style:'Práctico',goal:'Busca un artículo útil para sus necesidades',key:'uso',tip:'Explica para qué sirve y en qué situación puede ayudar.'},
+{name:'Nora',style:'Cuidadosa',goal:'Valora la confianza y los detalles honestos',key:'confianza',tip:'Describe el estado real y las señales de uso sin exagerar.'},
+{name:'Dani',style:'Ahorrador',goal:'Quiere aprovechar una buena relación calidad-precio',key:'ahorro',tip:'Explica por qué comprarlo de segunda mano es una alternativa económica.'},
+{name:'Leo',style:'Aficionado',goal:'Busca artículos que encajen con sus intereses',key:'aficion',tip:'Identifica quién disfrutaría del artículo o en qué actividad lo utilizaría.'}
+];
+const usePatterns=[
+/jueg|partida|consola|gaming|gamer|jugador|videojuego|pc|retro|colecc/i,
+/escuch|music|sonido|foto|video|llam|estudi|leer|lectura|viaj|trabaj|comunic|pantalla|bateria|carg|conectar|portatil/i,
+/cocin|desayun|cafe|comida|hogar|limpi|bebid|calent|ventil|planchar|prepar|casa/i,
+/moto|motor|conduc|ruta|protecc|casco|equip|viaj|transporte|trayecto/i,
+/bici|cicl|pase|ruta|pedal|deporte|monta|trayecto|desplaz|recre/i,
+/jueg|jugar|familia|ninos|infantil|peque|diver|colecc|entreten|regal/i,
+/vest|ropa|diario|combin|estilo|abrig|comod|temporada|salir|viaj|trabaj/i,
+/entren|ejercici|deporte|fitness|partido|compet|equipo|pase|ruta|actividad/i,
+/ordenador|comput|pc|oficina|estudi|trabaj|conectar|almacen|archivo|equip|pantalla|escritorio/i,
+/organiza|transport|viaj|casa|hogar|estudi|musica|toc|leer|escrib|trabaj|regal|diario/i
+];
+function adNormal(t){return String(t??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim()}
+function adReview(p,item,title,body,audience){
+ const t=adNormal(title),d=adNormal(body),c=item.condition??1;
+ const relevantWords=adNormal(p.name).split(/[^a-z0-9]+/).filter(w=>w.length>=3&&!['para','con','del','por'].includes(w));
+ const specificTitle=t.length>=5&&relevantWords.some(w=>t.includes(w))&&t.length<=80;
+ const context=/\b(para|ideal|util|sirve|permite|pensad[oa]|practic[oa]|perfect[oa] para)\b/.test(d);
+ const use=context&&usePatterns[Math.floor(p.id/20)].test(d);
+ const clear=d.length>=35&&d.length<=600&&new Set(d.split(/[^a-z0-9]+/).filter(w=>w.length>2)).size>=9;
+ const truthPatterns=[/como nuevo|pocas senales|sin senales|bien conservad/,/buen estado|pequenas marcas|pequenas senales|bien conservad|marcas leves/,/usad[oa]|marcas normales|senales de uso/,/desgaste|marcas visibles|senales visibles/];
+ const honest=truthPatterns[c]?.test(d)||false;
+ const unearned=/(a estrenar|sin estrenar|recien comprad|100\s*%\s*nuevo|sin usar|garantia (oficial|de fabrica)|original garantizado)/.test(t+' '+d);
+ const inflated=c>0&&/(como nuev[oa]|sin marcas|sin senales|impecable|estado perfecto|totalmente nuev[oa])/.test(t+' '+d);
+ const hiddenWear=c>=2&&/(en perfecto estado|estado excelente|como nuev[oa]|sin desgaste|ningun desgaste)/.test(t+' '+d);
+ const contradictory=unearned||inflated||hiddenWear;
+ const saving=/\b(ahorr\w*|economi\w*|presupuesto|segunda mano|reutiliz\w*|sin gastar|alternativa)\b/.test(d)&&/compar|nuevo|segunda mano|presupuesto|reutiliz|aprovech|alternativa|sin gastar/.test(d);
+ const fit=/\b(aficionad\w*|principiante\w*|familia\w*|estudiante\w*|jugador\w*|gamer\w*|coleccionist\w*|deportista\w*|ciclista\w*|viajer\w*|persona\w*|quien|quienes|ninos|adolescente\w*)\b/.test(d)&&use;
+ let checks=[{ok:specificTitle,label:'Título que identifica el producto'},{ok:clear,label:'Descripción clara, con información suficiente'},{ok:use,label:'Explica un uso o beneficio relevante'},{ok:honest,label:'Describe el estado real del artículo'}];
+ const interest={uso:use,confianza:honest&&clear,ahorro:saving,aficion:fit};
+ const chosen=buyerProfiles.some(b=>b.key===audience)?audience:'todos';
+ const base=(specificTitle?.02:0)+(clear?.02:0)+(use?.03:0)+(honest?.02:0);
+ const bonusFor=b=>contradictory?0:Math.min(.18,base+(interest[b.key]?.06:0)+(chosen===b.key&&interest[b.key]?.03:0));
+ return {checks,interest,chosen,contradictory,bonusFor,points:checks.filter(c=>c.ok).length};
+}
+function adQuote(x,k,override){
+ let p=products[x.id],b=bots[k],profile=buyerProfiles[k],review=override||adReview(p,x,x.title||p.name,x.desc||'',x.audience||'todos');
+ let baseMax=Math.max(1,Math.round(marketValue(p,x.condition??1)*b.cap));
+ let bonus=review.bonusFor(profile);
+ let boostedMax=Math.max(1,Math.round(baseMax*(1+bonus)));
+ let list=Number.isSafeInteger(x.price)&&x.price>0?x.price:boostedMax;
+ let baseline=Math.min(list,Math.max(1,Math.round(baseMax*.79)));
+ let limit=Math.min(list,boostedMax),opening=Math.min(limit,Math.max(1,Math.round(boostedMax*.79)));
+ let explanations=[];
+ if(review.contradictory)explanations.push('La descripción contiene afirmaciones no acreditadas o incompatibles con el estado. No obtiene mejora comercial.');
+ else{
+  if(review.interest[profile.key])explanations.push('Tu texto responde a lo que busca este comprador.');
+  else explanations.push(profile.tip);
+  if(review.chosen===profile.key&&review.interest[profile.key])explanations.push('Has dirigido el anuncio al cliente adecuado.');
+  if(opening===baseline&&bonus>0)explanations.push('Tu precio publicado limita la mejora de esta oferta.');
+ }
+ return {profile,b,review,limit,opening,baseline,bonus,explanations};
+}
+function adTipsHtml(review){
+ return '<div class="adscore"><strong>Presentación: '+review.points+'/4</strong><div class="admeter" role="progressbar" aria-label="Calidad de presentación" aria-valuenow="'+review.points+'" aria-valuemax="4"><div style="width:'+(review.points*25)+'%"></div></div>'+
+ review.checks.map(c=>'<div class="adcheck '+(c.ok?'done':'')+'">'+(c.ok?'✓':'○')+' '+esc(c.label)+'</div>').join('')+
+ (review.contradictory?'<p class="adwarning">Evita afirmar que está nuevo, sin desgaste o con garantía no acreditada. El estado original no cambia y estas afirmaciones no mejoran las ofertas.</p>':'<p class="muted">Un buen texto puede mejorar la disposición a pagar, pero no cambia el valor físico ni el estado del artículo.</p>')+'</div>';
+}
+function adRefreshPreview(){
+ const x=s.inventory[adIndex],t=$('adTitle'),d=$('adtext'),a=$('adAudience'),el=$('adFeedback');
+ if(!x||!t||!d||!a||!el)return;
+ const review=adReview(products[x.id],x,t.value,d.value,a.value);
+ const price=cents($('adprice').value),sample={...x,price:Number.isSafeInteger(price)&&price>0?price:undefined};
+ const quotes=buyerProfiles.map((b,k)=>adQuote(sample,k,review));
+ const best=quotes.reduce((m,q)=>q.opening>m.opening?q:m,quotes[0]);
+ const intended=quotes.find(q=>q.profile.key===review.chosen);
+ const q=intended||best;
+ el.innerHTML=adTipsHtml(review)+'<div class="adquote"><div class="muted">'+(intended?'Cliente elegido':'Mejor oferta inicial estimada')+'</div><strong>'+esc(q.profile.name)+' · '+esc(q.profile.style)+'</strong><p>'+format(q.opening)+' <span class="muted">frente a '+format(q.baseline)+' sin mejora de presentación</span></p><p class="muted">'+esc(q.explanations[0]||'')+'</p></div>';
+}
+listItem=function(i){
+ const x=s.inventory[i];if(!x)return;
+ const p=products[x.id];adIndex=i;adPhoto=x.photo||'';
+ const audience=buyerProfiles.some(b=>b.key===x.audience)?x.audience:'todos';
+ popup(dialogHeading(x.listed?'Mejorar anuncio':'Publicar artículo')+
+ '<h3>'+esc(p.name)+'</h3><div id="adpreview">'+pic(p,adPhoto)+'</div>'+
+ '<label>Foto propia (opcional)<input type="file" accept="image/*" onchange="pickAdPhoto(this)"></label>'+
+ '<button class="alt" onclick="adPhoto=\'\';$(\'adpreview\').innerHTML=pic(products[s.inventory[adIndex].id])">Quitar foto</button>'+
+ '<div class="adfixed"><strong>Estado real: '+esc(states[x.condition??1])+'</strong><div class="muted">No se puede modificar: es el estado con el que compraste el producto.</div></div>'+
+ '<label>Título del anuncio<input id="adTitle" maxlength="80" style="width:100%" value="'+esc(x.title||p.name)+'" oninput="adRefreshPreview()"></label>'+
+ '<label>¿A qué cliente quieres dirigirte?<select id="adAudience" style="width:100%" onchange="adRefreshPreview()"><option value="todos">Todos los públicos</option>'+
+ buyerProfiles.map(b=>'<option value="'+b.key+'" '+(audience===b.key?'selected':'')+'>'+esc(b.name+' — '+b.style)+'</option>').join('')+'</select></label>'+
+ '<label>Descripción<textarea id="adtext" rows="5" maxlength="600" oninput="adRefreshPreview()" placeholder="Explica el estado, el uso y por qué puede interesarle a tu cliente.">'+esc(x.desc||desc[x.condition??1])+'</textarea></label>'+
+ '<label>Precio de venta (€)<input id="adprice" type="text" inputmode="decimal" value="'+((x.price||Math.round(x.cost*1.25))/100).toFixed(2)+'" oninput="adRefreshPreview()"></label>'+
+ '<p class="muted">Coste de compra: '+format(x.cost)+'</p><div id="adFeedback" aria-live="polite"></div><p id="aderr" class="adwarning" role="status"></p><button id="adsubmit" style="width:100%" onclick="publishAd()">'+(x.listed?'Guardar mejoras':'Publicar anuncio')+'</button>');
+ adRefreshPreview();
+};
+publishAd=function(){
+ let x=s.inventory[adIndex],price=cents($('adprice').value),title=$('adTitle').value.trim(),bodyText=$('adtext').value.trim(),audience=$('adAudience').value;
+ if(!x||!Number.isSafeInteger(price)||price<=0||price>10000000){$('aderr').textContent='Introduce un precio válido.';return}
+ if(!title||title.length>80||bodyText.length>600){$('aderr').textContent='Escribe un título válido y una descripción de hasta 600 caracteres.';return}
+ if(!buyerProfiles.some(b=>b.key===audience))audience='todos';
+ let prev={...x},was=x.listed;
+ Object.assign(x,{listed:true,price,title,desc:bodyText,photo:adPhoto,audience});
+ try{localStorage.setItem('remarket-v1',JSON.stringify(s));storage=true}catch(e){s.inventory[adIndex]=prev;$('aderr').textContent='No se pudo guardar. Prueba sin foto.';return}
+ closeDeal();go(4);note(was?'Anuncio mejorado. Compara las ofertas de los clientes.':'Anuncio publicado. Ya puedes comparar compradores.');
+};
+owned=function(x,i){
+ let p=products[x.id],review=adReview(p,x,x.title||p.name,x.desc||'',x.audience||'todos');
+ return '<div class="card">'+pic(p,x.photo)+'<h3>'+esc(x.title||p.name)+'</h3><p>'+esc(p.name)+' · '+esc(states[x.condition??1])+' · Coste '+format(x.cost)+'</p>'+
+ (x.listed?'<p class="adcopy">'+esc(x.desc||'')+'</p><p>Publicado por <strong>'+format(x.price)+'</strong></p><div class="muted">Presentación: '+review.points+'/4'+(review.contradictory?' · Sin mejora comercial':'')+'</div><div class="row"><button onclick="showBuyers('+i+')">Ver ofertas de clientes</button><button class="alt" onclick="listItem('+i+')">Mejorar anuncio</button><button class="alt" onclick="withdraw('+i+')">Retirar</button></div>':'<button onclick="listItem('+i+')">Poner a la venta</button>')+'</div>';
+};
+function showBuyers(i){
+ let x=s.inventory[i];if(!x||!x.listed)return;deal=null;
+ const p=products[x.id],qs=buyerProfiles.map((b,k)=>({k,...adQuote(x,k)})).sort((a,b)=>b.opening-a.opening);
+ popup(dialogHeading('Elige al cliente')+'<p><strong>'+esc(x.title||p.name)+'</strong> · '+esc(states[x.condition??1])+'</p><p class="muted">El artículo no ha cambiado. Cada comprador valora cosas diferentes. Puedes negociar con quien más te interese.</p>'+
+ qs.map((q,j)=>'<div class="card buyer-card"><div class="row" style="justify-content:space-between"><strong>'+esc(q.profile.name)+' · '+esc(q.profile.style)+'</strong>'+(j===0?'<span class="adtag">Mejor oferta</span>':'')+'</div><p class="muted">'+esc(q.profile.goal)+'</p><div class="price">'+format(q.opening)+'</div><p class="muted">Sin mejora: '+format(q.baseline)+' · '+(q.opening>q.baseline?'+'+format(q.opening-q.baseline)+' por presentación':'Sin mejora en esta oferta')+'</p>'+q.explanations.map(e=>'<p class="muted">'+esc(e)+'</p>').join('')+'<button style="width:100%" onclick="startSell('+i+','+q.k+')">Negociar con '+esc(q.profile.name)+'</button></div>').join('')+
+ '<button class="alt" style="width:100%" onclick="listItem('+i+')">Volver a mejorar el anuncio</button>');
+}
+startSell=function(i,k){
+ const x=s.inventory[i];if(!x||!x.listed)return;
+ if(!Number.isInteger(k)||k<0||k>=buyerProfiles.length){showBuyers(i);return}
+ const q=adQuote(x,k),p=products[x.id];
+ deal={kind:'sell',i,id:p.id,b:{name:q.profile.name,style:q.profile.style},limit:q.limit,current:q.opening,round:0,log:[q.profile.name+': '+q.explanations[0],q.profile.name+': Mi oferta inicial es '+format(q.opening)+'. ¿Negociamos?']};
+ showDeal();
+};
 
 render();
 </script>
