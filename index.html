@@ -12,7 +12,7 @@ nav button{flex:1;max-width:150px;font-size:11px;padding:8px 3px}label{display:b
 </style>
 <header>
 <div class="row" style="justify-content:space-between"><h1>ReMarket</h1><strong id="balance"></strong></div>
-<div class="row" style="justify-content:space-between"><span class="muted">Compra barato · negocia · vende mejor</span><strong id="playerBadge"></strong><small class="muted">v2.4</small></div>
+<div class="row" style="justify-content:space-between"><span class="muted">Compra barato · negocia · vende mejor</span><strong id="playerBadge"></strong><small class="muted">v2.5</small></div>
 <div id="notice" role="status"></div>
 </header>
 <main id="app"></main>
@@ -463,8 +463,37 @@ publishAd=function(){
 owned=function(x,i){
  let p=products[x.id],review=adReview(p,x,x.title||p.name,x.desc||'',x.audience||'todos');
  return '<div class="card">'+pic(p,x.photo)+'<h3>'+esc(x.title||p.name)+'</h3><p>'+esc(p.name)+' · '+esc(states[x.condition??1])+' · Coste '+format(x.cost)+'</p>'+
- (x.listed?'<p class="adcopy">'+esc(x.desc||'')+'</p><p>Publicado por <strong>'+format(x.price)+'</strong></p><div class="muted">Presentación: '+review.points+'/4'+(review.contradictory?' · Sin mejora comercial':'')+'</div><div class="row"><button onclick="showBuyers('+i+')">Ver ofertas de clientes</button><button class="alt" onclick="listItem('+i+')">Mejorar anuncio</button><button class="alt" onclick="withdraw('+i+')">Retirar</button></div>':'<button onclick="listItem('+i+')">Poner a la venta</button>')+'</div>';
+ '<p class="adcopy">'+esc(x.desc||'Sin descripción todavía.')+'</p>'+
+ (x.listed?'<p>Publicado por <strong>'+format(x.price)+'</strong></p><div class="muted">Presentación: '+review.points+'/4'+(review.contradictory?' · Sin mejora comercial':'')+'</div><div class="row"><button onclick="showBuyers('+i+')">Ver ofertas de clientes</button><button class="alt" onclick="editDescription('+i+')">Editar descripción</button><button class="alt" onclick="listItem('+i+')">Mejorar anuncio</button><button class="alt" onclick="withdraw('+i+')">Retirar</button></div>':'<div class="row"><button class="alt" onclick="editDescription('+i+')">Editar descripción</button><button onclick="listItem('+i+')">Poner a la venta</button></div>')+'</div>';
 };
+let descriptionIndex=-1;
+function editDescription(i){
+ const item=s.inventory[i];if(!item)return;
+ const p=products[item.id];descriptionIndex=i;deal=null;
+ popup(dialogHeading('Editar descripción')+'<h3>'+esc(p.name)+'</h3>'+
+ '<div class="adfixed"><strong>Estado real: '+esc(states[item.condition??1])+'</strong><p class="muted">No puedes cambiar el estado ni el coste original del artículo.</p></div>'+
+ '<label>Descripción del producto<textarea id="productDescription" rows="6" maxlength="600" oninput="descriptionPreview()" placeholder="Describe el uso, las ventajas y el estado real del producto.">'+esc(item.desc||'')+'</textarea></label>'+
+ '<div class="row" style="justify-content:space-between"><span id="descriptionCount" class="muted"></span><span class="muted">'+(item.listed?'Anuncio publicado':'Borrador sin publicar')+'</span></div>'+
+ '<div id="descriptionFeedback" aria-live="polite"></div><p id="descriptionError" class="adwarning" role="status"></p>'+
+ '<div class="account-actions"><button style="width:100%" onclick="saveDescription()">Guardar descripción</button><button class="alt" onclick="closeDeal()">Cancelar</button></div>');
+ descriptionPreview();
+}
+function descriptionPreview(){
+ const item=s.inventory[descriptionIndex],input=$('productDescription');if(!item||!input)return;
+ const p=products[item.id],review=adReview(p,item,item.title||p.name,input.value,item.audience||'todos');
+ $('descriptionCount').textContent=input.value.length+'/600 caracteres';
+ const quotes=buyerProfiles.map((b,k)=>adQuote(item,k,review));
+ const best=quotes.reduce((m,q)=>q.opening>m.opening?q:m,quotes[0]);
+ $('descriptionFeedback').innerHTML=adTipsHtml(review)+'<div class="adquote"><strong>Mejor oferta inicial estimada: '+format(best.opening)+'</strong><p class="muted">'+esc(best.profile.name)+' · Sin mejora de presentación: '+format(best.baseline)+'</p></div>';
+}
+function saveDescription(){
+ const x=s.inventory[descriptionIndex],input=$('productDescription');if(!x||!input)return;
+ const value=input.value.trim();
+ if(!value||value.length>600){$('descriptionError').textContent='Escribe una descripción de entre 1 y 600 caracteres.';return}
+ const old=x.desc;x.desc=value;
+ try{commitCurrent()}catch(e){x.desc=old;$('descriptionError').textContent=e.message;return}
+ descriptionIndex=-1;closeDeal();render();note(x.listed?'Descripción actualizada en tu anuncio.':'Descripción guardada. Puedes publicar el producto cuando quieras.');
+}
 function showBuyers(i){
  let x=s.inventory[i];if(!x||!x.listed)return;deal=null;
  const p=products[x.id],qs=buyerProfiles.map((b,k)=>({k,...adQuote(x,k)})).sort((a,b)=>b.opening-a.opening);
