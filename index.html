@@ -9,10 +9,12 @@
 *{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#173b38;font:16px system-ui}header{position:sticky;top:0;background:#fff;padding:16px;z-index:2;border-bottom:1px solid #ddd}h1,h2,p{margin:0 0 12px}h1{font-size:25px}main{max-width:850px;margin:auto;padding:16px 12px 100px}button,input,select,textarea{font:inherit;border-radius:12px;padding:12px;border:1px solid #b9cdca}button{background:#096c60;color:white;border:0;cursor:pointer;min-height:44px}button.alt{background:#e4efed;color:#174c45}button:disabled{opacity:.45}nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:center;gap:5px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:3}nav button{font-size:13px;padding:10px 7px;background:#e4efed;color:#174c45}nav button.active{background:#096c60;color:white}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:white;border-radius:16px;padding:13px;box-shadow:0 2px 8px #173b3810;margin-bottom:10px}.pic{font-size:45px;text-align:center;background:#eaf2ef;border-radius:12px;padding:15px}.price{font-size:23px;font-weight:800}.muted{color:#57736e;font-size:13px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}input,select,textarea{max-width:100%;background:white;color:#173b38}input[type=number]{width:120px}textarea{width:100%}#notice{font-size:13px;color:#096c60;min-height:16px}#dialog{position:fixed;inset:0;background:#0008;z-index:5;display:grid;place-items:center;padding:15px}#dialog[hidden]{display:none}#panel{background:white;border-radius:20px;padding:20px;width:min(100%,460px);max-height:85vh;overflow:auto}.chat{background:#edf5f2;padding:12px;border-radius:12px;margin:8px 0;white-space:pre-wrap}@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
 nav button{flex:1;max-width:150px;font-size:11px;padding:8px 3px}label{display:block;margin:10px 0}label input,label textarea{display:block;margin-top:5px}h3{margin:8px 0}.card .pic{overflow:hidden}.pic img{display:block;margin:auto}button{max-width:100%} .adfixed{background:#edf5f2;border:1px solid #d6e8e1;border-radius:12px;padding:12px;margin:12px 0}.adscore,.adquote{background:#f2f7f5;border:1px solid #dcece5;border-radius:12px;padding:12px;margin:10px 0}.admeter{height:8px;background:#d9e3df;border-radius:12px;overflow:hidden;margin:8px 0 12px}.admeter div{height:100%;background:#167c67;border-radius:12px}.adcheck{font-size:13px;margin:7px 0;color:#6b7b76}.adcheck.done{color:#17674f}.adwarning{color:#a12727;font-size:13px}.adquote p,.buyer-card p{margin:6px 0}.adtag{background:#dceee5;color:#165d48;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:700}.adcopy{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.buyer-card{border:1px solid #d9e3df;box-shadow:none}.buyer-card button{margin-top:8px}#panel{max-height:85vh;max-height:85dvh;-webkit-overflow-scrolling:touch}#adtext,#adAudience{width:100%}#adTitle{font-size:16px}nav button{min-width:0;white-space:normal;overflow-wrap:anywhere}
 .account-box{max-width:520px;margin:12px auto}.account-button{width:100%;text-align:left;background:#e4efed;color:#174c45;margin:5px 0}.account-button strong{display:block;font-size:17px}.account-button small{display:block;margin-top:3px}.settings-card{margin-top:16px}.settings-card .row button{flex:1;min-width:120px}.account-input{width:100%}.danger{background:#a33131}.save-status{font-size:13px;color:#17674f}.save-status.error{color:#a12727}.archive-card{border:1px solid #d5e5e0;box-shadow:none}.account-actions{display:grid;gap:8px}.account-error{color:#a12727;white-space:pre-wrap;overflow-wrap:anywhere}.history-date{font-size:12px;color:#57736e;margin-bottom:5px}nav[hidden]{display:none}
+
+.deal-chat{max-height:230px;max-height:min(230px,30dvh);overflow:auto;background:#edf5f2;padding:10px;border-radius:14px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}.deal-bubble{font-size:14px;line-height:1.42;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 12px;border-radius:12px;background:white;max-width:92%;align-self:flex-start;border:1px solid #dfece7}.deal-bubble.mine{background:#d5ede5;align-self:flex-end}.deal-bubble.system{background:transparent;border:0;text-align:center;align-self:center;color:#57736e;font-size:12px}.deal-speaker{font-size:11px;color:#57736e;display:block;font-weight:700;margin-bottom:3px}.deal-value{background:#f1f7f4;padding:10px 12px;border:1px solid #dbe8e0;border-radius:12px;margin:12px 0}.deal-value p{margin:4px 0}.deal-form label{margin:8px 0}.deal-form textarea{resize:vertical;min-height:72px}.deal-form input{width:100%}.deal-form button{width:100%}.deal-hint{margin:5px 0 8px;font-size:12px;color:#57736e}.chat-history{margin-top:8px}.chat-history summary{cursor:pointer;color:#096c60;font-size:14px;font-weight:600}.chat-history p{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
 </style>
 <header>
 <div class="row" style="justify-content:space-between"><h1>ReMarket</h1><strong id="balance"></strong></div>
-<div class="row" style="justify-content:space-between"><span class="muted">Compra barato · negocia · vende mejor</span><strong id="playerBadge"></strong><small class="muted">v2.5</small></div>
+<div class="row" style="justify-content:space-between"><span class="muted">Compra barato · negocia · vende mejor</span><strong id="playerBadge"></strong><small class="muted">v2.6</small></div>
 <div id="notice" role="status"></div>
 </header>
 <main id="app"></main>
@@ -354,7 +356,7 @@ startSell=function(i){const x=s.inventory[i],p=products[x.id],b=bots[(p.id+s.tur
 showDeal=function(){let d=deal,p=products[d.id];popup(`${dialogHeading(p.name)}<p>${d.b.name} · ${d.b.style}</p><div class="chat">${esc(d.log.slice(-6).join('\n\n'))}</div>${d.agreed!=null?`<p>Precio acordado: <strong>${format(d.agreed)}</strong></p><button onclick="finishDeal(deal.agreed)" ${d.kind==='buy'&&d.agreed>s.cash?'disabled':''}>Confirmar ${d.kind==='buy'?'compra':'venta'} por ${format(d.agreed)}</button><button class="alt" onclick="closeDeal()">Cancelar sin cambios</button>`:`<p>Oferta actual: <strong>${format(d.current)}</strong></p><button onclick="agreeOffer()" ${d.kind==='buy'&&d.current>s.cash?'disabled':''}>Aceptar oferta de ${format(d.current)}</button><p style="margin-top:15px">Tu contraoferta (€)</p><div class="row"><input id="offer" type="text" inputmode="decimal" placeholder="Ej. 25,50" value=""><button onclick="counter()" ${d.round>=5?'disabled':''}>Enviar</button></div><p class="muted">${d.round}/5 rondas. No se cobra nada hasta confirmar.</p>`}<p id="dealerr" style="color:#a22"></p>`)}
 function agreeOffer(){deal.agreed=deal.current;deal.log.push('Oferta acordada. Confirma el trato.');showDeal()}
 counter=function(){let d=deal,n=cents($('offer').value);if(!d||d.agreed!=null||d.round>=5)return;if(!Number.isSafeInteger(n)||n<=0||n>10000000||(d.kind==='buy'&&n>s.cash)){$('dealerr').textContent='Precio no válido o saldo insuficiente.';return}d.round++;d.log.push(`Tú: ${format(n)}`);if(d.kind==='buy'?n>=d.limit:n<=d.limit){d.agreed=d.kind==='buy'?Math.min(n,d.current):Math.max(n,d.current);d.log.push(`${d.b.name}: Acepto ${format(d.agreed)}. Confirma si estás de acuerdo.`)}else{let step=Math.max(1,Math.round(Math.abs(d.current-d.limit)*.35));d.current=d.kind==='buy'?Math.max(d.limit,d.current-step):Math.min(d.limit,d.current+step);d.log.push(`${d.b.name}: No acepto. Mi contraoferta: ${format(d.current)}.`)}showDeal()};
-finishDeal=function(n){let d=deal;if(!d||d.agreed!==n||!Number.isSafeInteger(n)||n<=0)return;let p=products[d.id],backup=JSON.parse(JSON.stringify(s));if(d.kind==='buy'){if(n>s.cash)return;let c=d.condition??stateOf(p);s.cash-=n;s.inventory.push({id:p.id,cost:n,listed:false,condition:c,desc:desc[c],photo:''});s.history.push({text:`Compra: ${p.name} por ${format(n)}`,date:new Date().toISOString()})}else{let x=s.inventory[d.i];if(!x||!x.listed)return;s.cash+=n;s.inventory.splice(d.i,1);s.history.push({text:`Venta: ${p.name} por ${format(n)}`,profit:n-x.cost,date:new Date().toISOString()})}s.turn++;try{commitCurrent()}catch(e){s=backup;$('dealerr').textContent='No se pudo guardar. No se ha cobrado.';return}closeDeal();render();note('¡Trato cerrado! '+format(n))};
+finishDeal=function(n){let d=deal;if(!d||d.agreed!==n||!Number.isSafeInteger(n)||n<=0)return;let p=products[d.id],backup=JSON.parse(JSON.stringify(s));if(d.kind==='buy'){if(n>s.cash)return;let c=d.condition??stateOf(p);s.cash-=n;s.inventory.push({id:p.id,cost:n,listed:false,condition:c,desc:desc[c],photo:''});s.history.push({text:`Compra: ${p.name} por ${format(n)}`,date:new Date().toISOString(),chat:d.log.slice(-24)})}else{let x=s.inventory[d.i];if(!x||!x.listed)return;s.cash+=n;s.inventory.splice(d.i,1);s.history.push({text:`Venta: ${p.name} por ${format(n)}`,profit:n-x.cost,date:new Date().toISOString(),chat:d.log.slice(-24)})}s.turn++;try{commitCurrent()}catch(e){s=backup;$('dealerr').textContent='No se pudo guardar. No se ha cobrado.';return}closeDeal();render();note('¡Trato cerrado! '+format(n))};
 
 
 // ReMarket 2.3 — Marketing responsable y compradores con distintas prioridades.
@@ -532,7 +534,7 @@ function normalizedState(raw){
  });
  x.history=x.history.map(h=>{
   if(!h||typeof h.text!=='string'||(h.profit!==undefined&&!Number.isSafeInteger(h.profit)))throw Error('Historial no válido');
-  return {text:h.text,profit:h.profit,date:typeof h.date==='string'?h.date:undefined};
+  return {text:h.text,profit:h.profit,date:typeof h.date==='string'?h.date:undefined,chat:Array.isArray(h.chat)?h.chat.filter(t=>typeof t==='string').slice(-24).map(t=>t.slice(0,1000)):undefined};
  });
  x.friends=x.friends.filter(f=>f&&validId(f.uid)&&typeof f.name==='string'&&validNum(f.cash)).map(f=>({uid:f.uid,name:f.name.slice(0,30),cash:f.cash}));
  return x;
@@ -654,7 +656,7 @@ render=function(){
   '<div class="card settings-card"><h3>Mi partida</h3><p class="muted">Saldo, productos, anuncios e historial guardados en este navegador. La copia de seguridad permite conservarlos fuera de él.</p><div class="account-actions"><button class="alt" onclick="exportBackup()">Guardar copia de seguridad</button><button class="alt" onclick="openBackupImport()">Recuperar copia de seguridad</button><button class="alt" onclick="showArchives()">Partidas anteriores ('+p.archives.length+')</button><button class="alt" onclick="chooseProfiles()">Cambiar de jugador</button><button class="alt" onclick="signOut()">Cerrar sesión local</button><button class="danger" onclick="resetGame()">Reiniciar partida</button></div></div>';
  }
 }
-function historyEntry(x){return '<div class="card">'+(x.date?'<div class="history-date">'+esc(displayDate(x.date))+'</div>':'')+esc(x.text)+(x.profit!==undefined?'<div>Resultado: '+format(x.profit)+'</div>':'')+'</div>'}
+function historyEntry(x){return '<div class="card">'+(x.date?'<div class="history-date">'+esc(displayDate(x.date))+'</div>':'')+esc(x.text)+(x.profit!==undefined?'<div>Resultado: '+format(x.profit)+'</div>':'')+(x.chat?.length?'<details class="chat-history"><summary>Ver conversación de negociación</summary>'+x.chat.map(line=>'<p>'+esc(line)+'</p>').join('')+'</details>':'')+'</div>'}
 save=function(){
  try{commitCurrent();return true}catch(e){const p=activePlayer();if(p)s=clone(p.state);note(e.message);return false}
 };
@@ -757,6 +759,159 @@ function confirmBackupImport(){
 window.addEventListener('storage',e=>{
  if(e.key===PLAYER_STORE&&e.newValue!==dbRaw){storage=false;storageProblem='La partida ha cambiado en otra pestaña. Vuelve a abrir ReMarket antes de continuar.';note(storageProblem);}
 });
+
+// ReMarket 2.6 — Chat de negociación: argumentos, ofertas y concesiones limitadas.
+const DEAL_ROUNDS=8;
+function dealProductState(d){
+ return d.condition??(d.kind==='sell'?s.inventory[d.i]?.condition??1:stateOf(products[d.id]));
+}
+function prepareChatDeal(d){
+ if(d.baseLimit!==undefined)return;
+ d.condition=dealProductState(d);d.baseLimit=d.limit;d.usedArguments=[];d.persuasion=0;
+ d.hardLimit=d.kind==='buy'?Math.max(1,Math.round(d.baseLimit*.90)):Math.min(s.inventory[d.i].price,Math.round(d.baseLimit*1.10));
+}
+function startChatBuy(id){
+ const p=products[id];if(!p)return;
+ const b=botFor(p),condition=stateOf(p);
+ deal={kind:'buy',id,b,condition,limit:Math.max(1,Math.round(value(p)*b.floor)),current:ask(p),round:0,log:[b.name+': Te lo dejo por '+format(ask(p))+'. ¿Qué me ofreces?']};
+ prepareChatDeal(deal);showDeal();
+}
+startBuy=startChatBuy;
+startSell=function(i,k){
+ const x=s.inventory[i];if(!x||!x.listed)return;
+ if(!Number.isInteger(k)||k<0||k>=buyerProfiles.length){showBuyers(i);return}
+ const q=adQuote(x,k),p=products[x.id];
+ deal={kind:'sell',i,id:p.id,condition:x.condition??1,profileKey:q.profile.key,b:{name:q.profile.name,style:q.profile.style},limit:q.limit,current:q.opening,round:0,log:[q.profile.name+': '+q.explanations[0],q.profile.name+': Mi oferta inicial es '+format(q.opening)+'. ¿Por qué crees que merece el precio que pides?']};
+ prepareChatDeal(deal);showDeal();
+};
+function dealBubble(line,d){
+ const colon=line.indexOf(':');
+ if(colon<0)return '<div class="deal-bubble system">'+esc(line)+'</div>';
+ const who=line.slice(0,colon),mine=who==='Tú';
+ return '<div class="deal-bubble '+(mine?'mine':'')+'"><span class="deal-speaker">'+esc(who)+'</span>'+esc(line.slice(colon+1).trim())+'</div>';
+}
+function chatHint(d){
+ if(d.kind==='buy'){
+  if(d.b.name==='Dani')return 'Dani tiene prisa: una propuesta concreta y cerrar el trato pronto pueden ayudar.';
+  if(d.b.name==='Nora')return 'Nora es exigente: utiliza el estado real y el valor orientativo para justificar tu oferta.';
+  if(d.b.name==='Álex')return 'Álex es flexible: explica un motivo concreto para ajustar el precio.';
+  return 'Leo busca oportunidades: argumenta el valor de segunda mano y propón un intercambio razonable.';
+ }
+ return (buyerProfiles.find(x=>x.key===d.profileKey)?.tip)||'Explica por qué el producto tiene valor para este comprador.';
+}
+showDeal=function(){
+ const d=deal;if(!d)return;prepareChatDeal(d);
+ const p=products[d.id],c=dealProductState(d),final=d.agreed!=null,ended=d.round>=DEAL_ROUNDS;
+ popup(dialogHeading(p.name)+
+ '<p class="muted">'+esc(d.b.name)+' · '+esc(d.b.style)+' · '+(d.kind==='buy'?'Vendedor':'Comprador')+'</p>'+
+ '<div class="deal-value"><p><strong>Estado real: '+esc(states[c])+'</strong></p><p class="muted">'+esc(desc[c])+' · Valor orientativo: '+format(marketValue(p,c))+'</p>'+
+ (d.kind==='sell'?'<p class="muted">Tu precio publicado: '+format(s.inventory[d.i].price)+'</p>':'<p class="muted">Tu saldo disponible: '+format(s.cash)+'</p>')+'</div>'+
+ '<div id="dealChat" class="deal-chat" role="log" aria-label="Conversación de negociación" aria-live="polite">'+d.log.map(l=>dealBubble(l,d)).join('')+'</div>'+
+ '<div class="deal-value"><p class="muted">'+(final?'Precio acordado':ended?'Última oferta':'Oferta actual del bot')+'</p><div class="price">'+format(final?d.agreed:d.current)+'</div>'+
+ (d.limit!==d.baseLimit?'<p class="save-status">✓ Tus argumentos han conseguido una concesión adicional.</p>':'')+'</div>'+
+ (final?'<div class="account-actions"><button style="width:100%" onclick="finishDeal(deal.agreed)" '+(d.kind==='buy'&&d.agreed>s.cash?'disabled':'')+'>Confirmar '+(d.kind==='buy'?'compra':'venta')+' por '+format(d.agreed)+'</button><button class="alt" onclick="closeDeal()">Cancelar sin cambios</button></div>':
+ '<div class="account-actions"><button onclick="agreeOffer()" '+(d.kind==='buy'&&d.current>s.cash?'disabled':'')+'>Aceptar oferta de '+format(d.current)+'</button></div>'+
+ (ended?'<p class="muted" style="margin-top:10px">Esta es la oferta final. Puedes aceptarla o cerrar el chat.</p>':
+ '<form class="deal-form" onsubmit="event.preventDefault();counter()"><label>Tu mensaje<textarea id="dealMessage" rows="3" maxlength="400" placeholder="Ej. '+(d.kind==='buy'?'Tiene señales de uso, ¿me ajustarías el precio?':'Está usado, pero funciona y es ideal para…')+'"></textarea></label><p class="deal-hint">'+esc(chatHint(d))+'</p><label>Tu oferta en euros (opcional)<input id="offer" type="text" inputmode="decimal" placeholder="Ej. 25,50" maxlength="18"></label><button type="submit">Enviar mensaje</button></form>'))+
+ '<p class="muted" style="margin:10px 0 0">'+d.round+'/'+DEAL_ROUNDS+' rondas · No se mueve dinero hasta confirmar. Bot de práctica con respuestas simuladas.</p><p id="dealerr" class="adwarning" role="status"></p>');
+ const el=$('dealChat');if(el)el.scrollTop=el.scrollHeight;
+};
+function amountFromMessage(message){
+ const t=adNormal(message);
+ const exact=t.match(/^(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?)?$/);
+ if(exact)return cents(exact[1]);
+ const explicit=t.match(/\b(?:te\s+(?:ofrezco|doy|pago|vendo|dejo)|(?:mi|la)\s+oferta\s+(?:es|seria|de)|oferto|propongo|aceptarias|aceptas|me\s+lo\s+dejas\s+(?:en|por)|lo\s+vendo\s+por|pido|lo\s+dejo\s+(?:en|por))\s*(?:por\s+|de\s+|en\s+)?(\d+(?:[.,]\d{1,2})?)(?![\d%]|[.,]\d)/);
+ return explicit?cents(explicit[1]):null;
+}
+function evaluateChatArgument(d,message,n){
+ const t=adNormal(message),p=products[d.id],c=dealProductState(d),selling=d.kind==='sell';
+ const positive=t.replace(/\b(?:no|nunca)\s+(?:esta|es|parece|tiene|presenta)\s+(?:como nuev[oa]|nuev[oa]|sin marcas|sin desgaste|impecable|garantia|desgaste|marcas visibles)/g,'');
+ const falseNew=c>0&&/\b(?:como nuev[oa]|sin estrenar|sin usar|impecable|sin marcas|sin desgaste|estado perfecto|a estrenar)\b/.test(positive);
+ const unsupported=/\b(?:garantia oficial|garantia de fabrica|original garantizado|sin estrenar|recien comprad[oa])\b/.test(positive);
+ const falseBroken=/\b(?:no funciona|esta roto|esta rota|no enciende|averiad[oa]|inservible)\b/.test(t);
+ const falseWear=c===0&&/\b(?:desgaste visible|mucho desgaste|marcas visibles|rayad[oa]|esta desgastad[oa])\b/.test(positive);
+ if(falseNew||unsupported||falseBroken||falseWear)return {options:[],reply:'El estado que consta en el juego es '+states[c].toLowerCase()+': '+desc[c]+' No puedo valorar afirmaciones que no están acreditadas.'};
+ const question=/^(?:¿\s*)?(?:esta|funciona|tiene|que estado|cual es el estado|en que estado|como esta)\b/.test(t)&&t.endsWith('?');
+ if(question)return {options:[],reply:'Según la ficha, está en estado '+states[c].toLowerCase()+'. '+desc[c]+' Su valor orientativo es '+format(marketValue(p,c))+'.'};
+ const conditionPatterns=[/como nuev[oa]|sin senales|sin marcas|bien conservad[oa]/,/buen estado|pequenas marcas|pequenas senales|bien conservad[oa]|marcas leves/,/usad[oa]|marcas normales|senales de uso|marcas de uso/,/desgaste|marcas visibles|senales visibles/];
+ const correct=conditionPatterns[c].test(t);
+ const functionClaim=/\b(funcion\w*|operativ[oa]|utilizabl[ea])\b/.test(t)&&!falseBroken;
+ const contextual=/\b(para|ideal|util|sirve|permite|pensad[oa]|practic[oa]|necesit\w*|aprovech\w*)\b/.test(t)&&usePatterns[Math.floor(p.id/20)].test(t);
+ const audience=/\b(aficionad\w*|principiante\w*|familia\w*|estudiante\w*|jugador\w*|gamer\w*|coleccionist\w*|deportista\w*|ciclista\w*|quien|quienes|persona\w*|ninos)\b/.test(t)&&contextual;
+ const reference=/\b(valor orientativo|precio orientativo|precio (?:de|del) mercado|valor (?:de|del) mercado|precio de referencia|valor de referencia|referencia del juego)\b/.test(t);
+ const saving=/\b(ahorr\w*|economic\w*|economi\w*|presupuesto|segunda mano|sin gastar|alternativa)\b/.test(t)&&/\b(compar\w*|nuev[oa]|segunda mano|presupuesto|mejor|cost\w*|preci\w*|sin gastar|alternativa)\b/.test(t);
+ const budget=/\b(presupuesto|saldo|solo tengo|no me llega|no puedo pagar mas|dinero disponible|me quedan|mi limite)\b/.test(t);
+ const closing=/\b((?:cerr\w*|cierr\w*) (?:el |la )?(?:trato|venta|compra)|ahora mismo|en este momento|trato hoy|compro hoy|comprar hoy|pago ahora|lo compro ya|lo llevo ya)\b/.test(t);
+ const politeness=/\b(gracias|por favor|hola|buenas|buenos dias|buenas tardes)\b/.test(t);
+ const options=[];
+ const add=(key,rate,line)=>options.push({key,rate,line});
+ if(selling){
+  if(correct||functionClaim)add('condition',d.profileKey==='confianza'?.038:.021,'Describir el estado tal como es me da más confianza.');
+  if(contextual)add('use',d.profileKey==='uso'?.038:.019,'Entiendo mejor para qué me serviría el producto.');
+  if(audience)add('audience',d.profileKey==='aficion'?.038:.018,'Ese uso encaja con mis intereses.');
+  if(saving)add('saving',d.profileKey==='ahorro'?.038:.018,'Tiene sentido valorar la alternativa de segunda mano.');
+  if(reference)add('reference',.021,'La referencia del juego es '+format(marketValue(p,c))+'. Es un buen punto de partida, aunque tengo mi propio presupuesto.');
+ }else{
+  if(correct&&c>0)add('condition',d.b.name==='Nora'?.038:.028,'Es verdad que tiene '+(c===3?'desgaste visible':c===2?'señales de uso':'pequeñas señales de uso')+'. Puedo tenerlo en cuenta.');
+  if(reference)add('reference',d.b.name==='Nora'?.034:.024,'El valor orientativo es '+format(marketValue(p,c))+'. Podemos usarlo para acercar posiciones.');
+  if(budget&&n!==null&&n<=s.cash)add('budget',d.b.name==='Álex'?.028:.018,'Entiendo que estás trabajando con un presupuesto limitado.');
+  if(saving)add('saving',d.b.name==='Leo'?.027:.016,'Entiendo que busques un buen precio de segunda mano.');
+  if(closing)add('closing',d.b.name==='Dani'?.038:.018,'Si cerramos el trato ahora, puedo ser un poco más flexible.');
+ }
+ if(selling&&closing)add('closing',.014,'Si encontramos un precio justo, podemos cerrar el trato.');
+ options.sort((a,b)=>b.rate-a.rate);
+ const available=options.filter(o=>!d.usedArguments.includes(o.key)).slice(0,2);
+ if(available.length)return {options:available,reply:available.map(o=>o.line).join(' ')};
+ if(options.length)return {options:[],reply:'Ese argumento ya lo hemos tenido en cuenta. ¿Tienes otro motivo concreto o una nueva oferta?'};
+ if(budget&&!selling)return {options:[],reply:'Entiendo que tienes un presupuesto. Dime cuánto puedes ofrecer dentro de tu saldo y valoraré la propuesta.'};
+ if(/\b(?:mas barato|otro vendedor|otra tienda|en internet|me han dicho|lo he visto)\b/.test(t))return {options:[],reply:'No puedo comprobar precios de otras tiendas; usa el valor orientativo del juego, el estado real y una propuesta concreta.'};
+ if(/\b(?:por que|cuanto|precio|rebaj\w*|baj\w*|sub\w*|caro|barato|negoci\w*)\b/.test(t))return {options:[],reply:'Mi oferta actual es '+format(d.current)+'. Si explicas un motivo concreto, puedo valorar si me compensa acercarme a tu precio.'};
+ return {options:[],reply:(politeness?'¡Gracias por hablar conmigo! ':'Te leo. ')+chatHint(d)};
+}
+function moveDealPrice(d,fraction=.35,extra=0){
+ const distance=Math.abs(d.current-d.limit);
+ const step=Math.max(1,Math.round(distance*fraction),extra);
+ d.current=d.kind==='buy'?Math.max(d.limit,d.current-step):Math.min(d.limit,d.current+step);
+}
+counter=function(){
+ const d=deal;if(!d||d.agreed!=null||d.round>=DEAL_ROUNDS)return;
+ prepareChatDeal(d);
+ const message=($('dealMessage')?.value||'').trim();
+ const field=($('offer')?.value||'').trim();
+ const inferred=amountFromMessage(message);
+ let n=field?cents(field):inferred;
+ if(message.length>400){$('dealerr').textContent='Escribe un mensaje de hasta 400 caracteres.';return}
+ if(!message&&!field){$('dealerr').textContent='Escribe un mensaje o introduce una oferta.';return}
+ if(field&&inferred!==null&&Number.isSafeInteger(inferred)&&n!==inferred){$('dealerr').textContent='El precio del mensaje no coincide con el de la casilla. Indica una sola oferta.';return}
+ if(n!==null&&(!Number.isSafeInteger(n)||n<=0||n>10000000||(d.kind==='buy'&&n>s.cash))){$('dealerr').textContent='Precio no válido o saldo insuficiente. No se ha enviado ninguna oferta.';return}
+ d.round++;
+ d.log.push('Tú: '+(message||'Mi oferta es '+format(n))+(message&&n!==null&&field?' — Oferta: '+format(n):''));
+ const response=message?evaluateChatArgument(d,message,n):{options:[],reply:''};
+ let gain=0;
+ if(response.options.length){
+  const old=d.limit;
+  response.options.forEach(o=>{d.usedArguments.push(o.key);d.persuasion=Math.min(.10,d.persuasion+o.rate)});
+  d.limit=d.kind==='buy'?Math.max(d.hardLimit,Math.round(d.baseLimit*(1-d.persuasion))):Math.min(d.hardLimit,Math.round(d.baseLimit*(1+d.persuasion)));
+  gain=Math.abs(old-d.limit);
+ }
+ let reply=response.reply;
+ if(n!==null){
+  if(d.kind==='buy'?n>=d.limit:n<=d.limit){
+   d.agreed=d.kind==='buy'?Math.min(n,d.current):Math.max(n,d.current);
+   d.log.push(d.b.name+': '+(reply?reply+' ':'')+'Acepto '+format(d.agreed)+'. Confirma si estás de acuerdo.');
+  }else{
+   moveDealPrice(d,.35,gain);
+   d.log.push(d.b.name+': '+(reply?reply+' ':'')+'No puedo aceptar '+format(n)+'. '+(gain?'Tu argumento me permite mejorar mi oferta: ':'Mi contraoferta: ')+format(d.current)+'.');
+  }
+ }else{
+  if(gain>0){moveDealPrice(d,.36,gain);reply+=' Por eso mejoro mi oferta a '+format(d.current)+'.'}
+  else if(response.options.length)reply+=' Ya estoy muy cerca de mi límite; no puedo mejorar más por ese motivo.';
+  d.log.push(d.b.name+': '+reply);
+ }
+ if(d.round===DEAL_ROUNDS&&d.agreed==null)d.log.push(d.b.name+': Esta es mi última oferta: '+format(d.current)+'.');
+ showDeal();
+};
+
 initProfiles();
 render();
 
