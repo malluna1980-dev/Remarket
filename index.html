@@ -14,7 +14,7 @@ nav button{flex:1;max-width:150px;font-size:11px;padding:8px 3px}label{display:b
 </style>
 <header>
 <div class="row" style="justify-content:space-between"><h1>ReMarket</h1><strong id="balance"></strong></div>
-<div class="row" style="justify-content:space-between"><span class="muted">Compra barato · negocia · vende mejor</span><strong id="playerBadge"></strong><small class="muted">v2.6</small></div>
+<div class="row" style="justify-content:space-between"><span class="muted">Compra barato · negocia · vende mejor</span><strong id="playerBadge"></strong><small class="muted">v2.6.1</small></div>
 <div id="notice" role="status"></div>
 </header>
 <main id="app"></main>
@@ -831,7 +831,7 @@ function evaluateChatArgument(d,message,n){
  const falseBroken=/\b(?:no funciona|esta roto|esta rota|no enciende|averiad[oa]|inservible)\b/.test(t);
  const falseWear=c===0&&/\b(?:desgaste visible|mucho desgaste|marcas visibles|rayad[oa]|esta desgastad[oa])\b/.test(positive);
  if(falseNew||unsupported||falseBroken||falseWear)return {options:[],reply:'El estado que consta en el juego es '+states[c].toLowerCase()+': '+desc[c]+' No puedo valorar afirmaciones que no están acreditadas.'};
- const question=/^(?:¿\s*)?(?:esta|funciona|tiene|que estado|cual es el estado|en que estado|como esta)\b/.test(t)&&t.endsWith('?');
+ const question=/^(?:¿\s*)?(?:esta|funciona|tiene|que estado|cual es el estado|en que estado|como esta)\b/.test(t)&&t.endsWith('?')&&t.length<70&&!t.slice(1).includes('¿')&&!/\b(?:porque|por eso|precio|oferta|valor|ajust\w*|rebaj\w*|justific\w*)\b/.test(t);
  if(question)return {options:[],reply:'Según la ficha, está en estado '+states[c].toLowerCase()+'. '+desc[c]+' Su valor orientativo es '+format(marketValue(p,c))+'.'};
  const conditionPatterns=[/como nuev[oa]|sin senales|sin marcas|bien conservad[oa]/,/buen estado|pequenas marcas|pequenas senales|bien conservad[oa]|marcas leves/,/usad[oa]|marcas normales|senales de uso|marcas de uso/,/desgaste|marcas visibles|senales visibles/];
  const correct=conditionPatterns[c].test(t);
